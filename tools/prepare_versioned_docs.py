@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMIT_2_0_4 = "6e279824fc747ef88628bdf4ee74a322b0db61ed"
-COMMIT_3_0_0 = "c3be44c178a612b49c53a3c19a1b5b9f8af4177b"
+COMMIT_3_0_0 = "cd3160654103e2da49b0c7e26f0b8caa27590d08"
 CURRENT_VERSION = "3.1.0"
 
 
