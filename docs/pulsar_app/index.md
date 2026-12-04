@@ -9,7 +9,7 @@ Open Pulsar App at:
 
 [https://app.pulsarhri.com/](https://app.pulsarhri.com/)
 
-The app controls one physical actuator at a time. For multiple actuators, CAN FD buses, or virtual AUGUR Digital Twin actuators, use [Pulsar SDK (Python & Rust)](../sdk/index.md).
+The app controls one physical actuator at a time. For multiple actuators, CAN FD buses, or virtual AUGUR Digital Twin actuators, use [Pulsar SDK](../sdk/index.md).
 
 ## Main capabilities
 

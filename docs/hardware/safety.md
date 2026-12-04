@@ -23,7 +23,7 @@ PULSE actuators can move quickly and produce substantial torque. Treat every con
 
 ## Safe software lifecycle
 
-With Pulsar SDK (Python or Rust):
+With Pulsar SDK:
 
 1. connect;
 2. configure while output is inactive (including `control_rate_hz` for the command freshness watchdog);

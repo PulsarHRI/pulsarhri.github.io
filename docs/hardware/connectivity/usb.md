@@ -18,12 +18,12 @@ Direct USB is the simplest physical connection for one actuator.
 Use either:
 
 - [Pulsar App](../../pulsar_app/index.md); or
-- [Pulsar SDK (Python & Rust)](../../sdk/index.md) with `PcpOverUsb` and actuator address `0`.
+- [Pulsar SDK](../../sdk/index.md) with `PcpOverUsb` and actuator address `0`.
 
 The SDK and CLI auto-detect the port when possible. If several Pulsar serial devices are connected, pass the port explicitly.
 
 ## Continue
 
-- [Direct USB · Pulsar App (browser)](../../quickstart/pulsar_app.md)
+- [Direct USB · Pulsar App](../../quickstart/pulsar_app.md)
 - [Direct USB · Pulsar SDK](../../quickstart/sdk_usb.md)
-- [Physical actuators (USB & CAN)](../../sdk/physical/index.md)
+- [Physical actuators](../../sdk/physical/index.md)

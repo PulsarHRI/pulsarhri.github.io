@@ -188,7 +188,7 @@ When an actuator belongs to an `ActuatorGroup`, lifecycle calls (`configure`, `e
 
 ## Next steps
 
-- [Physical actuators (USB & CAN)](physical/index.md)
+- [Physical actuators](physical/index.md)
 - [Virtual actuators](virtual_actuators.md)
 - [Groups and platforms](groups_platforms.md)
 - [Lifecycle, safety, and recovery](lifecycle_recovery.md)

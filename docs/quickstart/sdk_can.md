@@ -130,6 +130,6 @@ The SDK validates the complete selected batch before the first write. Member wri
 ## Next steps
 
 - [Groups and platforms](../sdk/groups_platforms.md)
-- [Physical actuators (USB & CAN)](../sdk/physical/index.md)
+- [Physical actuators](../sdk/physical/index.md)
 - [CAN bus utilization](../hardware/connectivity/can_bus_utilization.md)
 - [Telemetry and callbacks](../sdk/telemetry_callbacks.md)

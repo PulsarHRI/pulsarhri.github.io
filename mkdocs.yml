@@ -136,7 +136,7 @@ nav:
   - Home: index.md
   - Quickstart:
       - quickstart/index.md
-      - Direct USB · Pulsar App (browser): quickstart/pulsar_app.md
+      - Direct USB · Pulsar App: quickstart/pulsar_app.md
       - Direct USB · Pulsar SDK: quickstart/sdk_usb.md
       - CAN FD · Pulsar SDK: quickstart/sdk_can.md
       - Virtual actuators · Pulsar SDK: quickstart/sdk_virtual.md
@@ -165,13 +165,14 @@ nav:
       - Robot modelling: augur/robot_modelling.md
       - License: augur/license.md
   - Software Interfaces:
-      - Pulsar App: pulsar_app/index.md
-      - Pulsar SDK (Python & Rust):
+      - Pulsar App:
+          - pulsar_app/index.md
+      - Pulsar SDK:
           - sdk/index.md
           - Install: sdk/install.md
           - CLI: sdk/cli.md
           - Core concepts and workflow: sdk/core_workflow.md
-          - Physical actuators (USB & CAN): sdk/physical/index.md
+          - Physical actuators: sdk/physical/index.md
           - Virtual actuators: sdk/virtual_actuators.md
           - Groups and platforms: sdk/groups_platforms.md
           - Commands and parameters: sdk/commands_parameters.md

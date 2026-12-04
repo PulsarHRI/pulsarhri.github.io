@@ -11,4 +11,4 @@ The browser version requires no installation:
 
 [Open Pulsar App](https://app.pulsarhri.com/)
 
-Follow the [Physical actuator over direct USB with Pulsar App (browser)](../quickstart/pulsar_app.md) after launching either version.
+Follow the [Physical actuator over direct USB with Pulsar App](../quickstart/pulsar_app.md) after launching either version.

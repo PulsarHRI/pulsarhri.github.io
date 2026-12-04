@@ -1,7 +1,7 @@
 Quickstart
 { .pulsar-home-eyebrow }
 
-# Physical actuator over direct USB with Pulsar App (browser)
+# Physical actuator over direct USB with Pulsar App
 
 This is the fastest way to move one physical PULSE actuator without writing code.
 

@@ -34,8 +34,8 @@ In addition if you have a platform and you want to simulate it directly without 
 
 ## Start here
 
-- [Virtual actuator with Pulsar Python SDK](../quickstart/sdk_virtual.md)
-- [Virtual actuators in Pulsar Python SDK](../sdk/virtual_actuators.md)
+- [Virtual actuator quickstart](../quickstart/sdk_virtual.md)
+- [Virtual actuators in Pulsar SDK](../sdk/virtual_actuators.md)
 - [Co-simulation coupling](co_sim_coupling.md)
 - [Robot modelling](robot_modelling.md)
 

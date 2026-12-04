@@ -158,6 +158,6 @@ On firmware `>= 2.2.5`, the SDK enables a firmware command freshness watchdog (`
 ## Next steps
 
 - [Core concepts and workflow](../sdk/core_workflow.md)
-- [Physical actuators (USB & CAN)](../sdk/physical/index.md)
+- [Physical actuators](../sdk/physical/index.md)
 - [Commands and parameters](../sdk/commands_parameters.md)
 - [Lifecycle, safety, and recovery](../sdk/lifecycle_recovery.md)

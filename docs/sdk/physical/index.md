@@ -1,7 +1,7 @@
 Pulsar SDK
 { .pulsar-home-eyebrow }
 
-# Physical actuators (USB & CAN)
+# Physical actuators
 
 `PulsarActuatorReal` controls physical PULSE actuators (firmware **`>= 2.2.5`**) through either a direct USB domain (`PcpOverUsb`) or a CAN FD adapter domain (`PcpOverCan`).
 

@@ -23,7 +23,7 @@ Do not post credentials, private packages, serial numbers, or other sensitive in
 
 ### Which interface should I use first?
 
-Use [Pulsar App](pulsar_app/index.md) for one physical actuator without code, direct USB with [Pulsar SDK (Python or Rust)](quickstart/sdk_usb.md) for single-actuator programming, CAN FD for several physical actuators, and `VirtualWorld` when no hardware is available and you want to develop against AUGUR Digital Twins.
+Use [Pulsar App](pulsar_app/index.md) for one physical actuator without code, direct USB with [Pulsar SDK](quickstart/sdk_usb.md) for single-actuator programming, CAN FD for several physical actuators, and `VirtualWorld` when no hardware is available and you want to develop against AUGUR Digital Twins.
 
 ### Which firmware is required by Pulsar SDK?
 
@@ -31,7 +31,7 @@ Use [Pulsar App](pulsar_app/index.md) for one physical actuator without code, di
 
 ### Where are the Rust SDK docs?
 
-**Pulsar Rust SDK `1.1.0`** is documented side-by-side with Python throughout [Pulsar SDK (Python & Rust)](sdk/index.md), with installation instructions in [Install](sdk/install.md) and a dedicated [Rust API reference](sdk/rust_api_reference.md).
+**Pulsar Rust SDK `1.1.0`** is documented side-by-side with Python throughout [Pulsar SDK](sdk/index.md), with installation instructions in [Install](sdk/install.md) and a dedicated [Rust API reference](sdk/rust_api_reference.md).
 
 ### Is macOS supported?
 

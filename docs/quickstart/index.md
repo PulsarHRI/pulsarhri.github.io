@@ -7,7 +7,7 @@ Choose the shortest path for the system you want to use. All SDK quickstarts inc
 
 | Setup | Recommended quickstart |
 | --- | --- |
-| One physical actuator, no code | [Direct USB · Pulsar App (browser)](pulsar_app.md) |
+| One physical actuator, no code | [Direct USB · Pulsar App](pulsar_app.md) |
 | One physical actuator, Python or Rust | [Direct USB · Pulsar SDK](sdk_usb.md) |
 | Several physical actuators on CAN FD | [CAN FD · Pulsar SDK](sdk_can.md) |
 | No physical hardware | [Virtual actuators · Pulsar SDK](sdk_virtual.md) |

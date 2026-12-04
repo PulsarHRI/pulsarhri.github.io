@@ -16,8 +16,8 @@ The current documentation covers:
 The published site uses `mike` to keep documentation generations available:
 
 - `3.1.0` — current Developer Hub, Pulsar Python SDK `3.1.0`, and Pulsar Rust SDK `1.1.0` (actuator firmware `>= 2.2.5`);
-- `3.0.0` — preserved Pulsar SDK `3.0.0` documentation (actuator firmware `< 2.2.5`);
-- `2.0.4` — preserved legacy `pcp_api` documentation and downloads.
+- `3.0.0` — Pulsar SDK `3.0.0` documentation (actuator firmware `< 2.2.5`);
+- `2.0.4` — legacy `pcp_api` documentation and downloads.
 
 Use the version selector in the site header to switch versions.
 

@@ -29,4 +29,4 @@ Usually supplied by the user:
 7. Apply power and check the [status LED](led.md).
 8. Choose a method through the [Connectivity overview](connectivity/index.md), then continue with [USB](connectivity/usb.md) or [CAN FD](connectivity/can.md).
 
-For the shortest first-use workflow, continue to [Physical actuator over direct USB with Pulsar App (browser)](../quickstart/pulsar_app.md).
+For the shortest first-use workflow, continue to [Physical actuator over direct USB with Pulsar App](../quickstart/pulsar_app.md).

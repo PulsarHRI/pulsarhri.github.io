@@ -1,7 +1,7 @@
 Pulsar SDK
 { .pulsar-home-eyebrow }
 
-# Pulsar SDK (Python & Rust)
+# Pulsar SDK
 
 PULSAR HRI provides **two official SDKs** built on the exact same architecture, lifecycle, safety contract, and AUGUR Digital Twin models:
 
@@ -35,9 +35,9 @@ Every guide in this section applies to **both SDKs** and includes synchronized *
 
 ## Start here
 
-1. [Install Pulsar SDK (Python or Rust)](install.md)
+1. [Install Pulsar SDK](install.md)
 2. [Core concepts and workflow](core_workflow.md)
-3. [Physical actuators (USB & CAN)](physical/index.md) or [Virtual actuators](virtual_actuators.md)
+3. [Physical actuators](physical/index.md) or [Virtual actuators](virtual_actuators.md)
 4. [Groups and platforms](groups_platforms.md)
 5. [Lifecycle, safety, and recovery](lifecycle_recovery.md)
 
