@@ -1,0 +1,3929 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Hardware, software, control, and simulation documentation for PULSAR HRI PULSE actuators.">
+      
+      
+      
+        <link rel="canonical" href="https://pulsarhri.github.io/3.1.0/sdk/api_reference/">
+      
+      
+        <link rel="prev" href="../examples/">
+      
+      
+        <link rel="next" href="../rust_api_reference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/icons/icon.ico">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Python API reference - PULSAR HRI Developer Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat+medium:300,300i,400,400i,700,700i%7CRed+Hat+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Montserrat medium";--md-code-font:"Red Hat Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/pulsar.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#python-api-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PULSAR HRI Developer Hub" class="md-header__button md-logo" aria-label="PULSAR HRI Developer Hub" data-md-component="logo">
+      
+  <img src="../../assets/icons/P_Logo_white_svg.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PULSAR HRI Developer Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Python API reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="grey" data-md-color-accent="deep-orange"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/PulsarHRI/pulsarhri.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PulsarHRI/pulsarhri.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PULSAR HRI Developer Hub" class="md-nav__button md-logo" aria-label="PULSAR HRI Developer Hub" data-md-component="logo">
+      
+  <img src="../../assets/icons/P_Logo_white_svg.png" alt="logo">
+
+    </a>
+    PULSAR HRI Developer Hub
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/PulsarHRI/pulsarhri.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PulsarHRI/pulsarhri.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../quickstart/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quickstart
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/pulsar_app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Direct USB · Pulsar App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/sdk_usb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Direct USB · Pulsar SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/sdk_can/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAN FD · Pulsar SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/sdk_virtual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual actuators · Pulsar SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hardware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Safety and prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/mechanical_interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mechanical interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/electrical_interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Electrical interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/regenerative_energy_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regenerative energy management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/actuator_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actuator setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/connectivity/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connectivity
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connectivity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/connectivity/usb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/connectivity/can/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAN FD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/connectivity/can_bus_utilization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAN bus utilization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/connectivity/ethercat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EtherCAT status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/led/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LED status indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../firmware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Firmware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../control_architectures/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../control_architectures/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control parameters by mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../augur/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AUGUR Digital Twin
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AUGUR Digital Twin
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../augur/co_sim_coupling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Co-simulation coupling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../augur/robot_modelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot modelling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../augur/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Software Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../pulsar_app/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pulsar App
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pulsar App
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pulsar SDK
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pulsar SDK
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core concepts and workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical actuators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtual_actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual actuators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../groups_platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groups and platforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands and parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../telemetry_callbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry and callbacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lifecycle_recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle, safety, and recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#browse-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browse the API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-aliases-and-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type aliases and callbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domains
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Domains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#executiondomain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExecutionDomain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pcpovercan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PcpOverCan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pcpoverusb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PcpOverUsb
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtualworld" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VirtualWorld
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actuators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actuators
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Actuators">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#actuator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actuator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pulsaractuatorreal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PulsarActuatorReal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pulsaractuatorvirtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PulsarActuatorVirtual
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#actuatorgroup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ActuatorGroup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platforms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platforms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Platforms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#featureresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FeatureResult
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deviceinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DeviceInfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controlconfiguration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControlConfiguration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllererrorpolicy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControllerErrorPolicy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllermetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControllerMetadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actuatordiagnostic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ActuatorDiagnostic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safetymemberattempt-and-safetyattempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SafetyMemberAttempt and SafetyAttempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosterror-and-canresetevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostError and CanResetEvent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actuatorstatus-and-groupstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ActuatorStatus and GroupStatus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#canadapterstatus-and-canstatuspage0-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CanAdapterStatus and CanStatusPage0 / 1 / 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enumerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumerations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enumerations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connectionstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ConnectionState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllerstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControllerState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#healthstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HealthState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recoveryaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RecoveryAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#torquegainpreset-and-velocitygainpreset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TorqueGainPreset and VelocityGainPreset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#featurestatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FeatureStatus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllererroraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControllerErrorAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnosticflag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DiagnosticFlag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnosticseverity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DiagnosticSeverity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosterrorcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostErrorCode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telemetryitems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TelemetryItems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controlparams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControlParams
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rust_api_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../resources/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downloads and Resources
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Downloads and Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/pulsar_app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PULSAR Desktop App package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/cad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mechanical CAD and printable fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/robot_assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot model assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/datasheets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasheets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq_issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#browse-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browse the API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-aliases-and-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type aliases and callbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domains
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Domains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#executiondomain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExecutionDomain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pcpovercan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PcpOverCan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pcpoverusb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PcpOverUsb
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtualworld" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VirtualWorld
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actuators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actuators
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Actuators">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#actuator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actuator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pulsaractuatorreal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PulsarActuatorReal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pulsaractuatorvirtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PulsarActuatorVirtual
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#actuatorgroup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ActuatorGroup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platforms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platforms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Platforms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#featureresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FeatureResult
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deviceinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DeviceInfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controlconfiguration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControlConfiguration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllererrorpolicy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControllerErrorPolicy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllermetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControllerMetadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actuatordiagnostic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ActuatorDiagnostic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safetymemberattempt-and-safetyattempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SafetyMemberAttempt and SafetyAttempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosterror-and-canresetevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostError and CanResetEvent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actuatorstatus-and-groupstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ActuatorStatus and GroupStatus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#canadapterstatus-and-canstatuspage0-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CanAdapterStatus and CanStatusPage0 / 1 / 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enumerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumerations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enumerations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connectionstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ConnectionState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllerstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControllerState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#healthstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HealthState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recoveryaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RecoveryAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#torquegainpreset-and-velocitygainpreset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TorqueGainPreset and VelocityGainPreset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#featurestatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FeatureStatus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllererroraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControllerErrorAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnosticflag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DiagnosticFlag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnosticseverity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DiagnosticSeverity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosterrorcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostErrorCode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telemetryitems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TelemetryItems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controlparams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ControlParams
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<p class="pulsar-home-eyebrow">Pulsar Python SDK · 3.1.0</p>
+<h1 id="python-api-reference">Python API reference</h1>
+<p>Public types exported by <strong>Pulsar Python SDK <code>3.1.0</code></strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pulsar_sdk</span><span class="w"> </span><span class="kn">import</span> <span class="o">...</span>
+</span></code></pre></div>
+<p>Start with <a href="../core_workflow/">Core concepts and workflow</a> for object ownership and lifecycle. For the Rust SDK (<code>1.1.0</code>), see <a href="../rust_api_reference/">Rust API reference</a>.</p>
+<h2 id="browse-the-api">Browse the API</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#domains">Domains</a></td>
+<td>USB, CAN (including adapter status), and virtual execution domains</td>
+</tr>
+<tr>
+<td><a href="#actuators">Actuators</a></td>
+<td>Common, physical (<code>&gt;= 2.2.5</code> safety/watchdog), and virtual actuator APIs</td>
+</tr>
+<tr>
+<td><a href="#groups">Groups</a> and <a href="#platforms">platforms</a></td>
+<td>Multi-actuator composition, callbacks, and safety</td>
+</tr>
+<tr>
+<td><a href="#records">Records</a></td>
+<td>Configuration, status, diagnostics, CAN adapter status, and results</td>
+</tr>
+<tr>
+<td><a href="#enumerations">Enumerations</a></td>
+<td>Lifecycle, modes, diagnostics, parameters, telemetry, and capabilities</td>
+</tr>
+<tr>
+<td><a href="#exceptions">Exceptions</a></td>
+<td>SDK exception hierarchy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="diagrams">Diagrams</h2>
+<ul>
+<li><a href="../assets/diagrams/runtime.png">Runtime architecture</a></li>
+<li><a href="../assets/diagrams/class-model.png">Public class model</a></li>
+<li><a href="../assets/diagrams/lifecycle.png">Lifecycle and recovery</a></li>
+<li><a href="../assets/diagrams/full-sequence.png">Setup, callback, and safety sequence</a></li>
+</ul>
+<h2 id="type-aliases-and-callbacks">Type aliases and callbacks</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Telemetry</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">[</span><span class="n">TelemetryItems</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">TelemetryBatch</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Telemetry</span><span class="p">]</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">ControlValues</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">[</span><span class="n">ControlParams</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">ControlBatch</span> <span class="o">=</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">ControlParams</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">ControlCallback</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="p">[</span><span class="n">ControllerMetadata</span><span class="p">,</span> <span class="n">TelemetryBatch</span><span class="p">],</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">ControlBatch</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">]</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">DiagnosticCallback</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="p">[</span><span class="n">ActuatorGroup</span><span class="p">,</span> <span class="n">Actuator</span><span class="p">,</span> <span class="n">ActuatorDiagnostic</span><span class="p">],</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">]</span>
+</span></code></pre></div>
+<p>Standalone actuator callbacks:</p>
+<ul>
+<li>Telemetry callback: <code>Callable[[int | None, Telemetry], None]</code></li>
+<li>Diagnostic callback: <code>Callable[[Actuator, ActuatorDiagnostic], None]</code></li>
+</ul>
+<h2 id="domains">Domains</h2>
+<h3 id="executiondomain"><code>ExecutionDomain</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ExecutionDomain</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Base class for one transport or simulation clock. Owns the callback worker, telemetry watchdog, and connected actuator leases. Supports <code>with</code>.</p>
+<ul>
+<li><strong>Properties</strong>: <code>capabilities: Capability</code>, <code>connection_state: ConnectionState</code>, <code>is_connected: bool</code></li>
+<li><strong>Methods</strong>:</li>
+<li><code>supports(capability: Capability) -&gt; bool</code></li>
+<li><code>connect() -&gt; None</code></li>
+<li><code>disconnect() -&gt; None</code> — raises <code>ResourceBusyError</code> while connected actuators still use the domain.</li>
+<li><code>sync() -&gt; FeatureResult</code> / <code>reset_telemetry_timestamp() -&gt; FeatureResult</code></li>
+</ul>
+<h3 id="pcpovercan"><code>PcpOverCan</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">PcpOverCan</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">port</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">brs</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>PCP domain for one USB-to-CAN adapter. Valid CAN addresses lie in <code>16..16382</code> and must be unique within the domain.</p>
+<ul>
+<li><code>list_ports() -&gt; tuple[str, ...]</code> — list detected Pulsar serial ports.</li>
+<li><code>scan(start_address=16, end_address=255, *, timeout_s=0.12) -&gt; tuple[int, ...]</code> — broadcast one ping and return responding addresses in bounds.</li>
+<li><code>scan_devices(*, timeout_s=0.12) -&gt; tuple[tuple[int, DeviceInfo], ...]</code> — broadcast one ping and return <code>(address, DeviceInfo)</code> for every responding CAN actuator.</li>
+<li><code>read_adapter_info(*, timeout_s=0.1) -&gt; DeviceInfo</code> — query source/target zero for the adapter's own identity (cached per connection session).</li>
+<li><code>read_can_status(page: int, *, timeout_s=0.1) -&gt; CanStatusPage</code> — read exact version-1 adapter status page <code>0</code>, <code>1</code>, or <code>2</code> (adapter firmware <code>&gt;= 2.1.3</code>).</li>
+<li><code>read_can_status_snapshot(*, timeout_s=0.1, generation_retries=2) -&gt; CanAdapterStatus</code> — read pages <code>0–2</code> with bounded generation-mismatch retries and <code>100 ms</code> snapshot-cadence caching.</li>
+<li><code>set_can_brs_enabled(enabled: bool) -&gt; None</code> — persist BRS policy or update connected actuators while output is inactive.</li>
+<li>Helper function <code>uint32_counter_delta(current: int, previous: int) -&gt; int</code> — modulo-<code>2^32</code> counter difference within one connection session.</li>
+</ul>
+<h3 id="pcpoverusb"><code>PcpOverUsb</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">PcpOverUsb</span><span class="p">(</span><span class="n">port</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Direct-USB domain for one actuator at address <code>0</code>. Provides <code>list_ports() -&gt; tuple[str, ...]</code>.</p>
+<h3 id="virtualworld"><code>VirtualWorld</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">VirtualWorld</span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">time_step_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20_000.0</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">assets_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Deterministic <code>20,000 Hz</code> (<code>50 µs</code>) digital-twin simulation domain.</p>
+<ul>
+<li><strong>Attributes</strong>: <code>time_step_hz: float</code>, <code>time_step_s: float</code>, <code>assets_path: Path | None</code>, <code>simulation_time_s: float</code>, <code>simulation_step_count: int</code></li>
+<li><strong>Methods</strong>:</li>
+<li><code>scan() -&gt; tuple[str, ...]</code> — list installed supported models (<code>P90</code>, <code>P100</code>, <code>PULSE98-30G</code>, <code>PULSE98-55G</code>, <code>PULSE115-60G</code>, <code>PULSE115-110G</code>).</li>
+<li><code>sync() -&gt; FeatureResult</code> — reset telemetry timestamps/counters without resetting plant physics.</li>
+<li><code>step(*, loads_by_address: Mapping[int, float] | None = None, loads_by_name: Mapping[str, float] | None = None) -&gt; None</code> — advance connected models to the next periodic telemetry event (or one <code>50 µs</code> tick if periodic telemetry is disabled) and run due callbacks.</li>
+</ul>
+<h2 id="actuators">Actuators</h2>
+<h3 id="actuator"><code>Actuator</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">Actuator</span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">domain</span><span class="p">:</span> <span class="n">ExecutionDomain</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">address</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">capabilities</span><span class="p">:</span> <span class="n">Capability</span> <span class="o">=</span> <span class="n">Capability</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">diagnostic_actions</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">DiagnosticFlag</span><span class="p">,</span> <span class="n">ControllerErrorAction</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">diagnostic_damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Backend-neutral actuator contract. Supports <code>with</code> (connects on enter; normal exit disconnects cleanly; exception exit applies state-aware safety).</p>
+<ul>
+<li><strong>Properties</strong>: <code>domain</code>, <code>address</code>, <code>capabilities</code>, <code>connection_state</code>, <code>is_connected</code>, <code>status: ActuatorStatus</code>, <code>mode: Mode | None</code>, <code>info: DeviceInfo</code>, <code>dropped_telemetry_packets: int</code></li>
+<li><strong>Lifecycle &amp; control</strong>: <code>connect()</code>, <code>disconnect()</code>, <code>configure(configuration)</code>, <code>set_mode(mode)</code>, <code>switch_to(state)</code>, <code>request_state(state)</code>, <code>sync() -&gt; FeatureResult</code>, <code>enable()</code>, <code>disable()</code>, <code>set_command(command: float | Mapping[ControlParams, float])</code></li>
+<li><strong>Telemetry &amp; callbacks</strong>: <code>read_telemetry(items) -&gt; Telemetry</code>, <code>set_telemetry_callback(callback | None)</code>, <code>set_diagnostic_callback(callback | None)</code></li>
+<li><strong>Parameters &amp; optional features</strong>:</li>
+<li><code>read_parameters(parameters) -&gt; dict[Parameters, int | float]</code></li>
+<li><code>set_parameters(parameters)</code> — allowed while output is inactive, or during <code>DRIVE_ACTIVE</code> when every key is one of the 9 limit parameters (<code>TORQUE_LIMIT</code>, <code>POSITION_LIMIT_MIN</code>/<code>MAX</code>, <code>VELOCITY_LIMIT_MIN</code>/<code>MAX</code>, <code>POSITION_PROFILE_VELOCITY_MIN</code>/<code>MAX</code>, <code>VELOCITY_PROFILE_ACCELERATION_MIN</code>/<code>MAX</code>). Physical calls accept at most 12 entries.</li>
+<li><code>set_torque_gain_preset(preset) -&gt; FeatureResult</code>, <code>set_velocity_gain_preset(preset) -&gt; FeatureResult</code></li>
+<li><code>zero_position() -&gt; FeatureResult</code>, <code>identify() -&gt; FeatureResult</code>, <code>set_address(address) -&gt; FeatureResult</code>, <code>save_parameters() -&gt; FeatureResult</code>, <code>enter_bootloader() -&gt; FeatureResult</code>, <code>supports(capability) -&gt; bool</code></li>
+<li><strong>Safety &amp; recovery</strong>:</li>
+<li><code>set_error_action(action: ControllerErrorAction)</code> — configure uniform error-level safety action before <code>connect()</code> or while output is inactive.</li>
+<li><code>set_diagnostic_action(flag: DiagnosticFlag, action: ControllerErrorAction)</code> — configure per-flag diagnostic safety action while output is inactive.</li>
+<li><code>set_diagnostic_damping(damping: float | None)</code> — configure damped-release damping while output is inactive.</li>
+<li><code>clear_faults() -&gt; bool</code> — transmit <code>CLEAR_ERRORS</code>, verify fresh diagnostics, clear retained faults without stopping an active firmware safety response.</li>
+<li><code>resume()</code> / <code>recover()</code> — verify configured mode and authorize fresh commands after <code>clear_faults()</code>.</li>
+<li><code>override_diagnostic_safety(flags)</code> — bypass SDK safety for currently active diagnostics <em>(dangerous)</em>.</li>
+</ul>
+<h3 id="pulsaractuatorreal"><code>PulsarActuatorReal</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">PulsarActuatorReal</span><span class="p">(</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">domain</span><span class="p">:</span> <span class="n">ExecutionDomain</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">address</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">diagnostic_actions</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">DiagnosticFlag</span><span class="p">,</span> <span class="n">ControllerErrorAction</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">diagnostic_damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">commands_timeout_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">commands_timeout_action</span><span class="p">:</span> <span class="n">ControllerErrorAction</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">auto_clear_faults</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Physical actuator over <code>PcpOverUsb</code> (address <code>0</code>) or <code>PcpOverCan</code> (address <code>16..16382</code>). Rejects <code>VirtualWorld</code>.</p>
+<ul>
+<li>On firmware <code>&gt;= 2.2.5</code>, connecting automatically applies <code>DAMPED_RELEASE</code> and a <code>500 ms</code> command freshness timeout unless overridden via <code>commands_timeout_ms</code> / <code>commands_timeout_action</code> or <code>ControlConfiguration.control_rate_hz</code>.</li>
+<li><code>auto_clear_faults=False</code> (default) preserves an active latched firmware safety response on connect.</li>
+</ul>
+<h3 id="pulsaractuatorvirtual"><code>PulsarActuatorVirtual</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">PulsarActuatorVirtual</span><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">domain</span><span class="p">:</span> <span class="n">VirtualWorld</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">model</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">address</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">diagnostic_actions</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">DiagnosticFlag</span><span class="p">,</span> <span class="n">ControllerErrorAction</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">diagnostic_damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>AUGUR Digital Twin actuator inside <code>VirtualWorld</code>. Omitted <code>address</code> is allocated monotonically.</p>
+<h2 id="groups">Groups</h2>
+<h3 id="actuatorgroup"><code>ActuatorGroup</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ActuatorGroup</span><span class="p">(</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">actuators</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Actuator</span><span class="p">],</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">telemetry_timeout_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">controller_timeout_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">controller_error_policy</span><span class="p">:</span> <span class="n">ControllerErrorPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Named cohort of actuators sharing one domain and one control mode. Supports <code>with</code>.</p>
+<ul>
+<li><strong>Properties</strong>: <code>name</code>, <code>actuators</code>, <code>domain</code>, <code>connection_state</code>, <code>is_connected</code>, <code>controller_state</code>, <code>status: GroupStatus</code></li>
+<li><strong>Lifecycle</strong>: <code>connect()</code>, <code>disconnect()</code>, <code>close(disconnect_actuators=True)</code>, <code>configure(configuration)</code>, <code>set_mode(mode)</code>, <code>switch_to(state)</code>, <code>request_state(state)</code>, <code>sync()</code>, <code>reset_telemetry_timestamp()</code>, <code>enable()</code>, <code>disable()</code>, <code>zero_position()</code></li>
+<li><strong>Commands &amp; parameters</strong>: <code>set_commands(commands)</code>, <code>read_parameters(parameters)</code>, <code>set_parameters(parameters, *, unify=False)</code>, <code>set_torque_gain_presets(presets, *, unify=False)</code>, <code>set_velocity_gain_presets(presets, *, unify=False)</code>, <code>save_parameters()</code></li>
+<li><strong>Callbacks, safety &amp; recovery</strong>: <code>set_control_callback(cb | None)</code>, <code>set_diagnostic_callback(cb | None)</code>, <code>set_error_action(action)</code>, <code>set_diagnostic_action(flag, action)</code>, <code>clear_faults() -&gt; bool</code>, <code>resume()</code>, <code>recover()</code>, <code>raise_for_host_error()</code></li>
+</ul>
+<h2 id="platforms">Platforms</h2>
+<h3 id="platform"><code>Platform</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">Platform</span><span class="p">(</span><span class="n">groups</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ActuatorGroup</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Coordinates multiple named groups across one or more domains. Supports <code>with</code>.</p>
+<ul>
+<li><strong>Properties</strong>: <code>groups</code>, <code>domains</code>, <code>connection_state</code>, <code>is_connected</code>, <code>status: dict[str, GroupStatus]</code></li>
+<li><strong>Lifecycle</strong>: <code>connect()</code>, <code>disconnect()</code>, <code>close()</code>, <code>configure(configurations)</code>, <code>set_modes(modes)</code>, <code>switch_to(state)</code>, <code>request_state(state)</code>, <code>sync() -&gt; dict[ExecutionDomain, FeatureResult]</code>, <code>reset_telemetry_timestamp()</code>, <code>enable()</code>, <code>disable()</code>, <code>zero_position()</code></li>
+<li><strong>Commands &amp; parameters</strong>: <code>set_commands(commands)</code>, <code>read_parameters(parameters)</code>, <code>set_parameters(parameters, *, unify=False)</code>, <code>set_torque_gain_presets(presets, *, unify=False)</code>, <code>set_velocity_gain_presets(presets, *, unify=False)</code>, <code>save_parameters()</code></li>
+<li><strong>Callbacks, safety &amp; recovery</strong>: <code>set_control_callback(cb | None)</code>, <code>set_diagnostic_callback(cb | None)</code>, <code>set_error_action(action)</code>, <code>set_diagnostic_action(flag, action)</code>, <code>clear_faults() -&gt; bool</code>, <code>resume()</code>, <code>recover()</code>, <code>raise_for_host_error()</code></li>
+</ul>
+<h2 id="records">Records</h2>
+<h3 id="featureresult"><code>FeatureResult</code></h3>
+<p><code>FeatureResult(status: FeatureStatus, message: str = "", acknowledged: bool = False)</code> — properties: <code>supported: bool</code>, <code>ok: bool</code>, <code>unsupported: bool</code>.</p>
+<h3 id="deviceinfo"><code>DeviceInfo</code></h3>
+<p><code>DeviceInfo(model, serial_number=None, firmware_version=None, model_version=None, control_model_crc=None, pcb_revision=None, mcu_uid=None)</code></p>
+<h3 id="controlconfiguration"><code>ControlConfiguration</code></h3>
+<p><code>ControlConfiguration(mode: Mode, telemetry_items: tuple[TelemetryItems, ...] = (), telemetry_rate_hz: float = 0.0, control_rate_hz: float | None = None)</code></p>
+<ul>
+<li><code>actual_telemetry_rate_hz: float</code> — 20 kHz divider-derived rate.</li>
+<li><code>control_rate_hz</code>: <code>None</code> (derive from telemetry rate / <code>500 ms</code> default), <code>0.0</code> (disable command-freshness watchdog), or <code>0.001..10_000.0</code> Hz (sizes timeout to <code>max(50, ceil(4000 / hz))</code> ms).</li>
+</ul>
+<h3 id="controllererrorpolicy"><code>ControllerErrorPolicy</code></h3>
+<p><code>ControllerErrorPolicy(action=ControllerErrorAction.DEFAULT_SAFETY, damping=None, fallback=ControllerErrorAction.INIT_CONFIG)</code></p>
+<p>When <code>damping</code> is <code>None</code>, damped release defaults to <strong><code>10.0</code></strong>.</p>
+<h3 id="controllermetadata"><code>ControllerMetadata</code></h3>
+<p><code>ControllerMetadata(callback_count: int, elapsed_time_ms: int, mode: Mode, group_name: str)</code></p>
+<h3 id="actuatordiagnostic"><code>ActuatorDiagnostic</code></h3>
+<p><code>ActuatorDiagnostic(address, flags, severity=None, device_timestamp_ms=None, raw_bits=0, unknown_bits=())</code></p>
+<ul>
+<li>Properties: <code>bit_numbers: tuple[int, ...]</code>, <code>error_bit_numbers: tuple[int, ...]</code> (positions <code>16–31</code> are error-level).</li>
+</ul>
+<h3 id="safetymemberattempt-and-safetyattempt"><code>SafetyMemberAttempt</code> and <code>SafetyAttempt</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">SafetyMemberAttempt</span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">address</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">action</span><span class="p">:</span> <span class="n">ControllerErrorAction</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">transmitted</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">acknowledged</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">guaranteed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="p">)</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="n">SafetyAttempt</span><span class="p">(</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>    <span class="n">action</span><span class="p">:</span> <span class="n">ControllerErrorAction</span><span class="p">,</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="n">transmitted</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>    <span class="n">acknowledged</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>    <span class="n">guaranteed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>    <span class="n">member_attempts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SafetyMemberAttempt</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="hosterror-and-canresetevent"><code>HostError</code> and <code>CanResetEvent</code></h3>
+<ul>
+<li><code>HostError(code: HostErrorCode, message: str, actuator_addresses: tuple[int | None, ...], safety_attempt: SafetyAttempt | None = None)</code></li>
+<li><code>CanResetEvent(host_monotonic_s: float, device_timestamp_ms: int | None = None)</code></li>
+</ul>
+<h3 id="actuatorstatus-and-groupstatus"><code>ActuatorStatus</code> and <code>GroupStatus</code></h3>
+<ul>
+<li><code>ActuatorStatus(operating_state, last_operating_state, connection_state, health, recovery, diagnostic=None, host_error=None, safety_attempt=None, inhibited_by=None, can_reset_events=())</code> — properties: <code>can_configure</code>, <code>commands_effective</code>, <code>output_enabled</code>.</li>
+<li><code>GroupStatus(connection_state, controller_state, operating_state, actuator_statuses=..., stale_names=(), stale_addresses=(), wait_reason=None, last_host_error=None, dropped_batches=0, timestamp_skew_ms=0)</code></li>
+</ul>
+<h3 id="canadapterstatus-and-canstatuspage0-1-2"><code>CanAdapterStatus</code> and <code>CanStatusPage0</code> / <code>1</code> / <code>2</code></h3>
+<ul>
+<li><code>CanAdapterStatus(load: CanStatusPage0, can_counters: CanStatusPage1, usb_counters: CanStatusPage2, generations_match: bool)</code></li>
+<li><code>CanStatusPage</code> base fields: <code>version</code>, <code>page</code>, <code>sequence</code>, <code>snapshot_uptime_ms</code>, <code>host_received_monotonic_s</code>.</li>
+<li><code>CanStatusPage0</code>: <code>age_ms</code>, <code>flags</code>, <code>load_100ms_permille</code>, <code>load_1s_permille</code>, <code>scope</code>, <code>high_depth</code>, <code>low_depth</code>, <code>high_peak</code>, <code>low_peak</code>, <code>hardware_pending</code>, <code>high_oldest_ms</code>, <code>low_oldest_ms</code>, <code>tx_errors</code>, <code>rx_errors</code>, <code>health</code>, <code>nominal_bitrate</code>, <code>data_bitrate</code>; properties: <code>monitoring_enabled</code>, <code>short_valid</code>, <code>long_valid</code>, <code>short_incomplete</code>, <code>long_incomplete</code>, <code>saturated</code>, <code>stale</code>, <code>load_100ms_percent: float | None</code>, <code>load_1s_percent: float | None</code>, <code>host_age_ms: float</code>.</li>
+<li><code>CanStatusPage1</code>: <code>rx_frames</code>, <code>tx_frames</code>, <code>full_admission_attempts</code>, <code>low_evictions</code>, <code>software_rx_drops</code>, <code>rx_oversize_drops</code>, <code>fifo0_full</code>, <code>fifo0_lost</code>, <code>fifo1_full</code>, <code>fifo1_lost</code>, <code>recoveries</code>.</li>
+<li><code>CanStatusPage2</code>: <code>usb_rx_dropped_chunks</code>, <code>usb_tx_full_attempts</code>, <code>usb_tx_flushed_messages</code>, <code>host_not_ready_drops</code>, <code>serial_oversize_drops</code>.</li>
+</ul>
+<h2 id="enumerations">Enumerations</h2>
+<h3 id="connectionstate"><code>ConnectionState</code></h3>
+<p><code>DISCONNECTED=0</code>, <code>CONNECTING=1</code>, <code>CONNECTED=2</code>, <code>PARTIAL=3</code>, <code>DISCONNECTING=4</code>, <code>FAULTED=5</code></p>
+<h3 id="controllerstate"><code>ControllerState</code></h3>
+<p><code>STOPPED=0</code>, <code>ACTIVE=1</code>, <code>WAITING_FOR_TELEMETRY=2</code>, <code>FAULTED=3</code></p>
+<h3 id="state"><code>State</code></h3>
+<p><code>UNKNOWN=0</code>, <code>INIT_CONFIG=1</code>, <code>CONFIG_AND_TELEM=2</code>, <code>DRIVE_ACTIVE=3</code></p>
+<h3 id="healthstate"><code>HealthState</code></h3>
+<p><code>HEALTHY=0</code>, <code>HOST_FAULT=1</code>, <code>ACTUATOR_FAULT=2</code></p>
+<h3 id="recoveryaction"><code>RecoveryAction</code></h3>
+<p><code>NONE=0</code>, <code>RESUME=1</code>, <code>RECOVER=2</code>, <code>RECONNECT=3</code></p>
+<h3 id="mode"><code>Mode</code></h3>
+<p><code>TORQUE=5</code> (N·m), <code>VELOCITY=6</code> (rad/s), <code>POSITION=7</code> (rad), <code>IMPEDANCE=8</code> (rad)</p>
+<h3 id="torquegainpreset-and-velocitygainpreset"><code>TorqueGainPreset</code> and <code>VelocityGainPreset</code></h3>
+<p><code>AGGRESSIVE=1</code>, <code>BALANCED=2</code>, <code>SOFT=3</code></p>
+<h3 id="featurestatus"><code>FeatureStatus</code></h3>
+<p><code>OK=0</code>, <code>UNSUPPORTED=1</code>, <code>FAILED=2</code>, <code>UNCONFIRMED=3</code></p>
+<h3 id="controllererroraction"><code>ControllerErrorAction</code></h3>
+<p><code>DRIVE_INACTIVE=0</code>, <code>HOLD_POSITION=1</code>, <code>DAMPED_RELEASE=2</code>, <code>DEFAULT_SAFETY=3</code>, <code>INIT_CONFIG=4</code>, <code>LIMIT_TORQUE=5</code>, <code>DO_NOTHING=6</code></p>
+<h3 id="diagnosticflag"><code>DiagnosticFlag</code></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th style="text-align: right;">Bit</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OVERTEMPERATURE</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>POSITION_REFERENCE_MAXIMUM</code></td>
+<td style="text-align: right;"><code>2</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>POSITION_REFERENCE_MINIMUM</code></td>
+<td style="text-align: right;"><code>3</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>VELOCITY_TELEMETRY_MAXIMUM</code></td>
+<td style="text-align: right;"><code>4</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>BUS_VOLTAGE_OUT_OF_RANGE</code></td>
+<td style="text-align: right;"><code>5</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>TORQUE_REFERENCE_MAXIMUM</code></td>
+<td style="text-align: right;"><code>6</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>TORQUE_TELEMETRY_MAXIMUM</code></td>
+<td style="text-align: right;"><code>7</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>POSITION_TELEMETRY_MAXIMUM</code></td>
+<td style="text-align: right;"><code>8</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>POSITION_TELEMETRY_MINIMUM</code></td>
+<td style="text-align: right;"><code>9</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>CONTROL_OVERRUN</code></td>
+<td style="text-align: right;"><code>12</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>COMMUNICATION_OVERRUN</code></td>
+<td style="text-align: right;"><code>13</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>CAN_RESET</code></td>
+<td style="text-align: right;"><code>14</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>COMMAND_TIMEOUT</code></td>
+<td style="text-align: right;"><code>15</code></td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>CURRENT_MAXIMUM</code></td>
+<td style="text-align: right;"><code>16</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><code>INVALID_LIMITS</code></td>
+<td style="text-align: right;"><code>17</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><code>CRITICAL_LATCHED</code></td>
+<td style="text-align: right;"><code>18</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><code>BUS_VOLTAGE_CRITICAL_RANGE</code></td>
+<td style="text-align: right;"><code>29</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><code>INTERNAL_ENCODER_ERROR</code></td>
+<td style="text-align: right;"><code>30</code></td>
+<td>error</td>
+</tr>
+<tr>
+<td><code>EXTERNAL_ENCODER_ERROR</code></td>
+<td style="text-align: right;"><code>31</code></td>
+<td>error</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diagnosticseverity"><code>DiagnosticSeverity</code></h3>
+<p><code>INFO=0</code>, <code>WARNING=1</code>, <code>ERROR=2</code></p>
+<h3 id="hosterrorcode"><code>HostErrorCode</code></h3>
+<p><code>CONTROLLER_EXCEPTION=1</code>, <code>INVALID_CONTROLLER_OUTPUT=2</code>, <code>CONNECTION_LOST=3</code>, <code>SAFETY_ACTION_FAILED=4</code>, <code>STALE_TELEMETRY=5</code>, <code>COMMAND_TRANSMISSION_FAILED=6</code>, <code>CONTROLLER_TIMEOUT=7</code></p>
+<h3 id="parameters"><code>Parameters</code></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th style="text-align: right;">ID</th>
+<th>Writable in <code>DRIVE_ACTIVE</code>?</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IMPEDANCE_DAMPING</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td>No</td>
+<td>Impedance damping gain</td>
+</tr>
+<tr>
+<td><code>IMPEDANCE_STIFFNESS</code></td>
+<td style="text-align: right;"><code>2</code></td>
+<td>No</td>
+<td>Impedance stiffness gain</td>
+</tr>
+<tr>
+<td><code>TORQUE_LIMIT</code></td>
+<td style="text-align: right;"><code>4</code></td>
+<td><strong>Yes</strong></td>
+<td>Torque limit in N·m (<code>+inf</code> = unbounded)</td>
+</tr>
+<tr>
+<td><code>POSITION_LIMIT_MAX</code></td>
+<td style="text-align: right;"><code>5</code></td>
+<td><strong>Yes</strong></td>
+<td>Max position in rad</td>
+</tr>
+<tr>
+<td><code>POSITION_LIMIT_MIN</code></td>
+<td style="text-align: right;"><code>6</code></td>
+<td><strong>Yes</strong></td>
+<td>Min position in rad</td>
+</tr>
+<tr>
+<td><code>VELOCITY_LIMIT_MAX</code></td>
+<td style="text-align: right;"><code>7</code></td>
+<td><strong>Yes</strong></td>
+<td>Max velocity in rad/s</td>
+</tr>
+<tr>
+<td><code>VELOCITY_LIMIT_MIN</code></td>
+<td style="text-align: right;"><code>8</code></td>
+<td><strong>Yes</strong></td>
+<td>Min velocity in rad/s</td>
+</tr>
+<tr>
+<td><code>POSITION_PROFILE_VELOCITY_MAX</code></td>
+<td style="text-align: right;"><code>9</code></td>
+<td><strong>Yes</strong></td>
+<td>Positive position-profile velocity limit</td>
+</tr>
+<tr>
+<td><code>POSITION_PROFILE_VELOCITY_MIN</code></td>
+<td style="text-align: right;"><code>10</code></td>
+<td><strong>Yes</strong></td>
+<td>Negative position-profile velocity limit</td>
+</tr>
+<tr>
+<td><code>VELOCITY_PROFILE_ACCELERATION_MAX</code></td>
+<td style="text-align: right;"><code>11</code></td>
+<td><strong>Yes</strong></td>
+<td>Positive velocity-profile acceleration limit</td>
+</tr>
+<tr>
+<td><code>VELOCITY_PROFILE_ACCELERATION_MIN</code></td>
+<td style="text-align: right;"><code>12</code></td>
+<td><strong>Yes</strong></td>
+<td>Negative velocity-profile acceleration limit</td>
+</tr>
+<tr>
+<td><code>VELOCITY_KP</code></td>
+<td style="text-align: right;"><code>13</code></td>
+<td>No</td>
+<td>Velocity-loop proportional gain</td>
+</tr>
+<tr>
+<td><code>VELOCITY_KI</code></td>
+<td style="text-align: right;"><code>14</code></td>
+<td>No</td>
+<td>Velocity-loop integral gain</td>
+</tr>
+<tr>
+<td><code>POSITION_KP</code></td>
+<td style="text-align: right;"><code>15</code></td>
+<td>No</td>
+<td>Position-loop proportional gain</td>
+</tr>
+<tr>
+<td><code>MODE</code></td>
+<td style="text-align: right;"><code>48</code></td>
+<td>Use <code>set_mode()</code></td>
+<td>Current control mode</td>
+</tr>
+<tr>
+<td><code>COMMAND</code></td>
+<td style="text-align: right;"><code>49</code></td>
+<td>Use <code>set_command()</code></td>
+<td>Current primary command</td>
+</tr>
+<tr>
+<td><code>TORQUE_GAIN_PRESET</code></td>
+<td style="text-align: right;"><code>64</code></td>
+<td>Use preset method</td>
+<td>Torque gain preset</td>
+</tr>
+<tr>
+<td><code>VELOCITY_GAIN_PRESET</code></td>
+<td style="text-align: right;"><code>65</code></td>
+<td>Use preset method</td>
+<td>Velocity gain preset</td>
+</tr>
+<tr>
+<td><code>RATED_VELOCITY_RAD_S</code></td>
+<td style="text-align: right;"><code>66</code></td>
+<td>Read-only</td>
+<td>Rated velocity</td>
+</tr>
+<tr>
+<td><code>MAXIMUM_TORQUE_NM</code></td>
+<td style="text-align: right;"><code>67</code></td>
+<td>Read-only</td>
+<td>Maximum actuator torque</td>
+</tr>
+<tr>
+<td><code>DIRECTION_INVERTED</code></td>
+<td style="text-align: right;"><code>68</code></td>
+<td>No</td>
+<td>Direction inversion flag</td>
+</tr>
+<tr>
+<td><code>FEEDFORWARD_GAIN</code></td>
+<td style="text-align: right;"><code>69</code></td>
+<td>No</td>
+<td>Feedforward gain</td>
+</tr>
+<tr>
+<td><code>VELOCITY_FILTER_CUTOFF</code></td>
+<td style="text-align: right;"><code>70</code></td>
+<td>No</td>
+<td>Velocity filter cutoff</td>
+</tr>
+<tr>
+<td><code>CURRENT_FILTER_CUTOFF</code></td>
+<td style="text-align: right;"><code>71</code></td>
+<td>No</td>
+<td>Current filter cutoff</td>
+</tr>
+<tr>
+<td><code>FIRMWARE_VERSION</code></td>
+<td style="text-align: right;"><code>128</code></td>
+<td>Read-only</td>
+<td>Encoded firmware version</td>
+</tr>
+<tr>
+<td><code>PCP_ADDRESS</code></td>
+<td style="text-align: right;"><code>129</code></td>
+<td>Use <code>set_address()</code></td>
+<td>PCP address</td>
+</tr>
+<tr>
+<td><code>SERIAL_NUMBER</code></td>
+<td style="text-align: right;"><code>130</code></td>
+<td>Read-only</td>
+<td>Serial number</td>
+</tr>
+<tr>
+<td><code>DEVICE_MODEL</code></td>
+<td style="text-align: right;"><code>131</code></td>
+<td>Read-only</td>
+<td>Encoded device model</td>
+</tr>
+<tr>
+<td><code>CONTROL_MODEL_CRC</code></td>
+<td style="text-align: right;"><code>132</code></td>
+<td>Read-only</td>
+<td>Control-model CRC</td>
+</tr>
+<tr>
+<td><code>CAN_BRS_ENABLED</code></td>
+<td style="text-align: right;"><code>133</code></td>
+<td>Prefer <code>set_can_brs_enabled()</code></td>
+<td>CAN BRS flag</td>
+</tr>
+<tr>
+<td><code>TELEMETRY_RATE_HZ</code></td>
+<td style="text-align: right;"><code>134</code></td>
+<td>Use <code>configure()</code></td>
+<td>Effective periodic telemetry rate</td>
+</tr>
+<tr>
+<td><code>COMMAND_TIMEOUT_S</code></td>
+<td style="text-align: right;"><code>135</code></td>
+<td>No</td>
+<td>Firmware command freshness timeout (s)</td>
+</tr>
+<tr>
+<td><code>CRITICAL_ERROR_FALLBACK</code></td>
+<td style="text-align: right;"><code>136</code></td>
+<td>No</td>
+<td>Firmware critical error fallback selection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="telemetryitems"><code>TelemetryItems</code></h3>
+<p>Canonical signals only (duplicate <code>*_ACTUAL</code> aliases removed in <code>3.1.0</code>):</p>
+<p><code>INTERNAL_ENCODER_POSITION=65</code>, <code>INTERNAL_ENCODER_RAW=66</code>, <code>EXTERNAL_ENCODER_POSITION=67</code>, <code>EXTERNAL_ENCODER_RAW=68</code>, <code>VELOCITY=69</code>, <code>PHASE_A_CURRENT=70</code>, <code>PHASE_B_CURRENT=71</code>, <code>PHASE_C_CURRENT=72</code>, <code>TORQUE_SENSOR_MEASUREMENT=73</code>, <code>TORQUE_SENSOR_RAW=74</code>, <code>POSITION_COMMANDED=75</code>, <code>POSITION=76</code>, <code>VELOCITY_COMMANDED=77</code>, <code>D_AXIS_CURRENT_COMMANDED=79</code>, <code>D_AXIS_CURRENT_ACTUAL=80</code>, <code>Q_AXIS_CURRENT_COMMANDED=81</code>, <code>Q_AXIS_CURRENT_ACTUAL=82</code>, <code>D_AXIS_VOLTAGE_COMMANDED=83</code>, <code>Q_AXIS_VOLTAGE_COMMANDED=84</code>, <code>TORQUE_COMMANDED=85</code>, <code>TORQUE_ESTIMATE=86</code>, <code>PHASE_A_VOLTAGE_COMMANDED=87</code>, <code>PHASE_B_VOLTAGE_COMMANDED=88</code>, <code>PHASE_C_VOLTAGE_COMMANDED=89</code>, <code>BUS_POWER=90</code>, <code>BUS_CURRENT=91</code>, <code>THREE_PHASE_ELECTRICAL_POWER=92</code>, <code>MECHANICAL_POWER=93</code>, <code>INVERTER_EFFICIENCY=94</code>, <code>MOTOR_EFFICIENCY=95</code>, <code>INTERNAL_ENCODER_ERROR_COUNT=96</code>, <code>EXTERNAL_ENCODER_ERROR_COUNT=97</code>, <code>CONTROL_OVERRUN_COUNT=98</code>, <code>DIAGNOSTIC_FLAGS=99</code>, <code>TIMESTAMP_MS=103</code>, <code>PERIODIC_MESSAGE_COUNT=104</code>, <code>BUS_VOLTAGE=112</code>, <code>PCB_TEMPERATURE=113</code>, <code>MOTOR_TEMPERATURE=114</code>, <code>INTERNAL_POSITION_ACTUAL=115</code>.</p>
+<h3 id="controlparams"><code>ControlParams</code></h3>
+<p><code>COMMAND=4</code> (all modes), <code>D_AXIS_CURRENT_KP=193</code> / <code>D_AXIS_CURRENT_KI=195</code> / <code>Q_AXIS_CURRENT_KP=194</code> / <code>Q_AXIS_CURRENT_KI=196</code> (<code>TORQUE</code>), <code>FEEDFORWARD_GAIN=197</code> (<code>VELOCITY</code>, <code>POSITION</code>, <code>IMPEDANCE</code>), <code>VELOCITY_KI=198</code> / <code>VELOCITY_KP=199</code> (<code>VELOCITY</code>, <code>POSITION</code>), <code>TORQUE_FEEDFORWARD=200</code> (<code>VELOCITY</code>, <code>POSITION</code>, <code>IMPEDANCE</code>), <code>POSITION_KP=201</code> (<code>POSITION</code>), <code>IMPEDANCE_STIFFNESS=202</code> / <code>IMPEDANCE_DAMPING=203</code> / <code>IMPEDANCE_INERTIA=204</code> / <code>IMPEDANCE_VELOCITY_COMMANDED=205</code> / <code>IMPEDANCE_ACCELERATION_COMMANDED=206</code> (<code>IMPEDANCE</code>).</p>
+<h3 id="capability"><code>Capability</code></h3>
+<p><code>NONE=0</code>, <code>IDENTIFY=1&lt;&lt;0</code>, <code>PERSIST_PARAMETERS=1&lt;&lt;1</code>, <code>BOOTLOADER=1&lt;&lt;2</code>, <code>EXPLICIT_STEP=1&lt;&lt;3</code>, <code>EXTERNAL_LOAD=1&lt;&lt;4</code>, <code>DISCOVERY=1&lt;&lt;5</code>, <code>COMMAND_TIMEOUT=1&lt;&lt;6</code>, <code>CRITICAL_ERROR_FALLBACK=1&lt;&lt;7</code>, <code>CLEAR_ERRORS=1&lt;&lt;8</code>, <code>ADDRESS_CHANGE=1&lt;&lt;9</code>, <code>CAN_BRS=1&lt;&lt;10</code>.</p>
+<h2 id="exceptions">Exceptions</h2>
+<ul>
+<li><code>SdkError</code> — base class for SDK runtime errors.</li>
+<li><code>ConnectionFailedError</code> — connect, disconnect, rollback, or safe shutdown failure.</li>
+<li><code>InvalidLifecycleError</code> — operation disallowed in the current lifecycle state.</li>
+<li><code>ResourceBusyError</code> — shared domain or callback currently in use.</li>
+<li><code>ControllerFaultError</code> — retained controller/host fault blocks the operation.</li>
+<li><code>CommandTransmissionError(message, successful_members=())</code> — sequential batch write failed; <code>successful_members</code> reports completed members.</li>
+<li><code>UnsupportedOperationError</code> — backend or model does not support the operation.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../examples/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Examples">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Examples
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../rust_api_reference/" class="md-footer__link md-footer__link--next" aria-label="Next: Rust API reference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Rust API reference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 PULSAR HRI
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/PulsarHRI" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "navigation.indexes", "navigation.top", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../assets/javascripts/external-links.js"></script>
+      
+        <script src="../../assets/javascripts/bus-utilization.js"></script>
+      
+        <script src="../../assets/javascripts/docs-version-label.js"></script>
+      
+    
+  </body>
+</html>

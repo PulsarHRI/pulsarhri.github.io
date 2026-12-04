@@ -1,0 +1,2823 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Hardware, software, control, and simulation documentation for PULSAR HRI PULSE actuators.">
+      
+      
+      
+        <link rel="canonical" href="https://pulsarhri.github.io/3.1.0/augur/co_sim_coupling/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../robot_modelling/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/icons/icon.ico">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Co-simulation coupling - PULSAR HRI Developer Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat+medium:300,300i,400,400i,700,700i%7CRed+Hat+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Montserrat medium";--md-code-font:"Red Hat Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/pulsar.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#co-simulation-coupling" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PULSAR HRI Developer Hub" class="md-header__button md-logo" aria-label="PULSAR HRI Developer Hub" data-md-component="logo">
+      
+  <img src="../../assets/icons/P_Logo_white_svg.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PULSAR HRI Developer Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Co-simulation coupling
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="grey" data-md-color-accent="deep-orange"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/PulsarHRI/pulsarhri.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PulsarHRI/pulsarhri.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PULSAR HRI Developer Hub" class="md-nav__button md-logo" aria-label="PULSAR HRI Developer Hub" data-md-component="logo">
+      
+  <img src="../../assets/icons/P_Logo_white_svg.png" alt="logo">
+
+    </a>
+    PULSAR HRI Developer Hub
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/PulsarHRI/pulsarhri.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PulsarHRI/pulsarhri.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../quickstart/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quickstart
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/pulsar_app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Direct USB · Pulsar App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/sdk_usb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Direct USB · Pulsar SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/sdk_can/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAN FD · Pulsar SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/sdk_virtual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual actuators · Pulsar SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hardware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Safety and prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/mechanical_interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mechanical interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/electrical_interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Electrical interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/regenerative_energy_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regenerative energy management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/actuator_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actuator setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/connectivity/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connectivity
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connectivity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/connectivity/usb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/connectivity/can/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAN FD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/connectivity/can_bus_utilization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAN bus utilization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/connectivity/ethercat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EtherCAT status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/led/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LED status indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../firmware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Firmware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../control_architectures/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../control_architectures/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control parameters by mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AUGUR Digital Twin
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AUGUR Digital Twin
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Co-simulation coupling
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Co-simulation coupling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#inverse-dynamics-coupling-fixed-base-robots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverse-dynamics coupling (fixed-base robots)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inverse-dynamics coupling (fixed-base robots)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#augurs-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AUGUR's interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robot-dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robot dynamics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coupling-timestep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coupling timestep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exchange-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scope-of-inverse-dynamics-coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of inverse-dynamics coupling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliant-shaft-coupling-floating-base-contacts-and-free-bodies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliant-shaft coupling (floating base, contacts, and free bodies)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compliant-shaft coupling (floating base, contacts, and free bodies)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-compliant-shaft-coupling-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How compliant-shaft coupling works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-setup-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model setup rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-starting-gains-by-actuator-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended starting gains by actuator model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compliant-shaft-exchange-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliant-shaft exchange loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robot_modelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot modelling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Software Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../pulsar_app/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pulsar App
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pulsar App
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sdk/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pulsar SDK
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pulsar SDK
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/core_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core concepts and workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/physical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical actuators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/virtual_actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual actuators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/groups_platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groups and platforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/commands_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands and parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/telemetry_callbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry and callbacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/lifecycle_recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle, safety, and recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/api_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/rust_api_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../resources/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downloads and Resources
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Downloads and Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/pulsar_app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PULSAR Desktop App package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/cad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mechanical CAD and printable fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/robot_assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot model assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/datasheets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasheets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq_issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#inverse-dynamics-coupling-fixed-base-robots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverse-dynamics coupling (fixed-base robots)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inverse-dynamics coupling (fixed-base robots)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#augurs-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AUGUR's interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robot-dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robot dynamics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coupling-timestep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coupling timestep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exchange-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scope-of-inverse-dynamics-coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of inverse-dynamics coupling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliant-shaft-coupling-floating-base-contacts-and-free-bodies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliant-shaft coupling (floating base, contacts, and free bodies)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compliant-shaft coupling (floating base, contacts, and free bodies)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-compliant-shaft-coupling-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How compliant-shaft coupling works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-setup-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model setup rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-starting-gains-by-actuator-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended starting gains by actuator model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compliant-shaft-exchange-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliant-shaft exchange loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<p class="pulsar-home-eyebrow">AUGUR Digital Twin</p>
+<h1 id="co-simulation-coupling">Co-simulation coupling</h1>
+<p>AUGUR can be coupled to any multibody simulator (such as MuJoCo) that exchanges joint states and shaft loads with the virtual actuator models.</p>
+<p>Pulsar SDK supports <strong>two coupling architectures</strong>, depending on your robot and scene requirements:</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Best suited for</th>
+<th>Simulator stepping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="#inverse-dynamics-coupling-fixed-base-robots">Inverse-dynamics coupling</a></strong></td>
+<td>Fixed-base robots where every actuated joint is owned by AUGUR and zero shaft compliance is desired.</td>
+<td>Impose <span class="arithmatex">\((q, \dot q, \ddot q)\)</span> and evaluate inverse dynamics (<code>mj_inverse</code>).</td>
+</tr>
+<tr>
+<td><strong><a href="#compliant-shaft-coupling-floating-base-contacts-and-free-bodies">Compliant-shaft coupling</a></strong></td>
+<td><strong>Floating-base robots</strong> (humanoids, quadrupeds, mobile manipulators), <strong>stiff contacts</strong>, <strong>free objects (<code>freejoint</code>)</strong>, <strong>heavy links</strong>, and <strong>mixed non-Pulsar actuators</strong> (e.g. grippers).</td>
+<td>Normal forward dynamics (<code>mj_step()</code>) coupled through a stiff torsional spring-damper.</td>
+</tr>
+</tbody>
+</table>
+<p>Both approaches share the same core boundary rule: <strong>AUGUR owns what is inside the actuator envelope</strong> (motor rotor inertia, reflected gearbox inertia <span class="arithmatex">\(J_{\text{eq}}\)</span>, internal friction, FOC current loop, firmware control modes, and limits), while <strong>the external simulator owns everything attached to the actuator</strong> (link inertia, gravity, mechanism compliance, contacts, free bodies, and external forces). Do not duplicate motor rotor inertia (<code>armature="0"</code>), reflected gearbox inertia, or internal drivetrain losses in the external simulator.</p>
+<hr />
+<h2 id="inverse-dynamics-coupling-fixed-base-robots">Inverse-dynamics coupling (fixed-base robots)</h2>
+<p>In inverse-dynamics coupling, there is one strict ownership rule:</p>
+<ul>
+<li><strong>AUGUR owns and integrates each coupled actuator's position and velocity.</strong></li>
+<li><strong>The external simulator owns the robot links, inertia, gravity, contacts, constraints, and other mechanism dynamics.</strong></li>
+</ul>
+<p>Do not let both systems integrate the same joint. The simulator calculates the load for an AUGUR-owned joint without forward-integrating that joint or applying a second actuator model to it.</p>
+<h3 id="augurs-interface">AUGUR's interface</h3>
+<p>Each virtual actuator acts as a stateful function:</p>
+<div class="arithmatex">\[
+\left(x_{a,k+1}, q_{k+1}, \dot q_{k+1}\right)
+= F_{\mathrm{AUGUR}}\left(u_k, \tau_{L,k}, \Delta t_c\right),
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(x_a\)</span> is AUGUR's internal actuator state (matching all values reported by the physical actuator);</li>
+<li><span class="arithmatex">\(u\)</span> is the command sent through Pulsar SDK;</li>
+<li><span class="arithmatex">\(\tau_L\)</span> is the external load at the actuator output shaft, in N·m (positive load opposes positive output motion);</li>
+<li><span class="arithmatex">\(q\)</span> and <span class="arithmatex">\(\dot q\)</span> are output-shaft position and velocity, in rad and rad/s;</li>
+<li><span class="arithmatex">\(\Delta t_c\)</span> is the coupling interval.</li>
+</ul>
+<p>Use the same positive direction for the AUGUR output shaft and the corresponding robot joint. Pass the simulator's required joint load to AUGUR in that natural joint sign; no additional sign inversion is needed.</p>
+<h3 id="robot-dynamics">Robot dynamics</h3>
+<p>For <span class="arithmatex">\(n\)</span> coupled joints:</p>
+<div class="arithmatex">\[
+M(q)\ddot q + h(q, \dot q) = \tau_L + \tau_{\mathrm{ext}},
+\]</div>
+<p>where <span class="arithmatex">\(M(q)\)</span> is the joint-space mass matrix, <span class="arithmatex">\(h(q, \dot q)\)</span> contains gravity, Coriolis, centrifugal, passive, constraint, and contact terms, and <span class="arithmatex">\(\tau_{\mathrm{ext}}\)</span> contains separately applied generalized forces. The external simulator evaluates inverse dynamics:</p>
+<div class="arithmatex">\[
+\tau_L = M(q)\ddot q + h(q, \dot q) - \tau_{\mathrm{ext}}.
+\]</div>
+<h3 id="coupling-timestep">Coupling timestep</h3>
+<p>AUGUR's internal timestep is</p>
+<div class="arithmatex">\[
+\Delta t_a = 50\ \mu\mathrm{s} = \frac{1}{20{,}000}\ \mathrm{s}.
+\]</div>
+<p>Choose a coupling interval that is an integer multiple of this timestep:</p>
+<div class="arithmatex">\[
+\Delta t_c = N\Delta t_a, \qquad N \in \mathbb{N}^{+}.
+\]</div>
+<p>For example, configuring <code>telemetry_rate_hz = 1000</code> sets <span class="arithmatex">\(\Delta t_c = 0.001\ \mathrm{s}\)</span> (<span class="arithmatex">\(N = 20\)</span> AUGUR ticks per <code>VirtualWorld.step()</code> call). All actuators in one <code>VirtualWorld</code> advance together.</p>
+<h3 id="exchange-algorithm">Exchange algorithm</h3>
+<p>During exchange <span class="arithmatex">\(k\)</span>, AUGUR uses the load calculated at the previous exchange:</p>
+<ol>
+<li>Hold <span class="arithmatex">\(\tau_{L,k-1}\)</span> constant and advance every virtual actuator by <span class="arithmatex">\(\Delta t_c\)</span>.</li>
+<li>Read the new output-shaft state <span class="arithmatex">\(q_k\)</span> and <span class="arithmatex">\(\dot q_k\)</span> from AUGUR.</li>
+<li>Optionally estimate acceleration using the validated first-order 10 Hz low-pass filter (initialized with <span class="arithmatex">\(\dot q_{-1} = 0\)</span>, <span class="arithmatex">\(\ddot q_{-1} = 0\)</span>):</li>
+</ol>
+<p>$$
+   \ddot q_k^{\mathrm{raw}} = \frac{\dot q_k-\dot q_{k-1}}{\Delta t_c}, \qquad
+   \alpha = 1-e^{-2\pi(10)\Delta t_c}, \qquad
+   \ddot q_k = \ddot q_{k-1} + \alpha\left(\ddot q_k^{\mathrm{raw}}-\ddot q_{k-1}\right).
+   $$</p>
+<ol>
+<li>Impose <span class="arithmatex">\(q_k\)</span>, <span class="arithmatex">\(\dot q_k\)</span>, and <span class="arithmatex">\(\ddot q_k\)</span> on the corresponding robot joints without forward-integrating those joints in the external simulator.</li>
+<li>Refresh kinematics, contacts, and constraints, then evaluate inverse dynamics.</li>
+<li>Read the required joint load <span class="arithmatex">\(\tau_{L,k}\)</span>, subtracting any separately applied generalized forces already included in the simulator result.</li>
+<li>Pass <span class="arithmatex">\(\tau_{L,k}\)</span> to AUGUR for the next exchange.</li>
+</ol>
+<div class="arithmatex">\[
+\tau_{L,k-1}
+\xrightarrow{\ F_{\mathrm{AUGUR}}\ }
+(q_k,\dot q_k)
+\xrightarrow{\ \mathrm{differentiate/filter\ if\ needed}\ }
+\ddot q_k
+\xrightarrow{\ \mathrm{robot\ inverse\ dynamics}\ }
+\tau_{L,k}.
+\]</div>
+<h3 id="scope-of-inverse-dynamics-coupling">Scope of inverse-dynamics coupling</h3>
+<p>This partition covers <strong>fixed-base robots</strong> where every independently actuated coordinate is owned by AUGUR. Floating-base robots, free objects with contact dynamics, very heavy links (<span class="arithmatex">\(M_{\text{link}} \gg J_{\text{eq}}\)</span>), or mixed actuator ownership require forward-integrated simulator dynamics — use <strong>compliant-shaft coupling</strong> below for those scenes.</p>
+<hr />
+<h2 id="compliant-shaft-coupling-floating-base-contacts-and-free-bodies">Compliant-shaft coupling (floating base, contacts, and free bodies)</h2>
+<p>Use <strong>compliant-shaft (virtual coupling) co-simulation</strong> when your scene needs normal simulator forward dynamics (<code>mj_step()</code> in MuJoCo), including:</p>
+<ul>
+<li><strong>floating-base robots</strong> (humanoids, quadrupeds, mobile manipulators);</li>
+<li><strong>free bodies (<code>&lt;freejoint/&gt;</code>)</strong>, grasped objects, and object-to-object collisions;</li>
+<li><strong>stiff contacts</strong> (standard MuJoCo <code>solref="0.02 1"</code>);</li>
+<li><strong>heavy robot links</strong> (<span class="arithmatex">\(M_{\text{link}} \gg J_{\text{eq}}\)</span>) without mass-ratio instability;</li>
+<li><strong>non-Pulsar actuators</strong> (e.g. standard MuJoCo grippers or passive joints) in the same scene.</li>
+</ul>
+<h3 id="how-compliant-shaft-coupling-works">How compliant-shaft coupling works</h3>
+<p>Instead of imposing joint positions with inverse dynamics, each AUGUR output shaft <span class="arithmatex">\((q_{\text{dt}}, v_{\text{dt}})\)</span> is coupled to its matching simulator joint <span class="arithmatex">\((q_{\text{mj}}, v_{\text{mj}})\)</span> through a stiff torsional spring-damper representing gearbox and shaft compliance:</p>
+<div class="arithmatex">\[
+\tau_c = K_c (q_{\text{dt}} - q_{\text{mj}}) + B_c (v_{\text{dt}} - v_{\text{mj}}).
+\]</div>
+<p>At every exchange step (e.g. <code>1,000 Hz</code>, <span class="arithmatex">\(\Delta t_c = 1.0\ \mathrm{ms}\)</span>, <code>20</code> AUGUR ticks):</p>
+<ol>
+<li>Read <span class="arithmatex">\((q_{\text{dt}}, v_{\text{dt}})\)</span> from AUGUR and <span class="arithmatex">\((q_{\text{mj}}, v_{\text{mj}})\)</span> from MuJoCo, and compute <span class="arithmatex">\(\tau_c\)</span>.</li>
+<li>Advance <code>VirtualWorld</code> with external load <strong><code>+tau_c</code></strong> (positive load opposes positive Digital Twin motion).</li>
+<li>Apply <strong><code>+tau_c</code></strong> to the matching MuJoCo joint (<code>data.qfrc_applied[dof] = tau_c</code>, assigning rather than accumulating <code>+=</code>, or via a <code>gear="1"</code> motor) and call <strong><code>mj_step(model, data)</code></strong> (sub-stepping if <code>model.opt.timestep &lt; dt</code>).</li>
+</ol>
+<h3 id="model-setup-rules">Model setup rules</h3>
+<ol>
+<li><strong>Set <code>armature="0"</code></strong> on every Pulsar-actuated joint — AUGUR already models rotor and reflected gearbox inertia (<span class="arithmatex">\(J_{\text{eq}}\)</span>).</li>
+<li><strong>Do not duplicate internal actuator friction or drivetrain damping</strong> in the simulator.</li>
+<li><strong>Match units and positive joint direction</strong>: radians, rad/s, and N·m. Pass <strong><code>+tau_c</code></strong> to both AUGUR's external load and MuJoCo's joint force.</li>
+<li><strong>Match initial joint states before step 1</strong>: AUGUR starts at <code>q_dt = 0.0 rad</code>, <code>v_dt = 0.0 rad/s</code>. Start MuJoCo at <code>0.0</code> (or track <code>q_offset = q_mj_init</code> and use <code>q_mj - q_offset</code> in <span class="arithmatex">\(\tau_c\)</span>) to avoid a startup torque impulse.</li>
+</ol>
+<h3 id="recommended-starting-gains-by-actuator-model">Recommended starting gains by actuator model</h3>
+<p>Because the spring-damper connects <span class="arithmatex">\(J_{\text{eq}}\)</span> and <span class="arithmatex">\(M_{\text{link}}\)</span> in series, the reduced coupling inertia is bounded above by <span class="arithmatex">\(J_{\text{eq}}\)</span> regardless of link mass (<span class="arithmatex">\(J_{\text{red}} \le J_{\text{eq}}\)</span>). Explicit stability requires <span class="arithmatex">\(\omega_n \Delta t_c \le 0.6\text{–}0.8\)</span> with <span class="arithmatex">\(\omega_n = \sqrt{K_c / J_{\text{eq}}}\)</span> and <span class="arithmatex">\(B_c = 2 \zeta \sqrt{K_c J_{\text{eq}}}\)</span> (<span class="arithmatex">\(\zeta \approx 0.7\text{–}1.0\)</span>):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Reflected inertia <span class="arithmatex">\(J_{\text{eq}}\)</span> (kg·m²)</th>
+<th style="text-align: right;"><code>1,000 Hz</code> (<span class="arithmatex">\(\Delta t_c = 1.0\ \mathrm{ms}\)</span>): <span class="arithmatex">\(K_c\)</span> / <span class="arithmatex">\(B_c\)</span></th>
+<th style="text-align: right;"><code>2,000 Hz</code> (<span class="arithmatex">\(\Delta t_c = 0.5\ \mathrm{ms}\)</span>): <span class="arithmatex">\(K_c\)</span> / <span class="arithmatex">\(B_c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P90</code></td>
+<td style="text-align: right;"><code>0.000256</code></td>
+<td style="text-align: right;"><code>100</code> N·m/rad / <code>0.25</code> N·m·s/rad</td>
+<td style="text-align: right;"><code>400</code> N·m/rad / <code>0.50</code> N·m·s/rad</td>
+</tr>
+<tr>
+<td><code>P100</code></td>
+<td style="text-align: right;"><code>0.000583</code></td>
+<td style="text-align: right;"><code>220</code> N·m/rad / <code>0.57</code> N·m·s/rad</td>
+<td style="text-align: right;"><code>880</code> N·m/rad / <code>1.15</code> N·m·s/rad</td>
+</tr>
+<tr>
+<td><code>PULSE98-30G</code></td>
+<td style="text-align: right;"><code>0.008075</code></td>
+<td style="text-align: right;"><code>3,000</code> N·m/rad / <code>7.9</code> N·m·s/rad</td>
+<td style="text-align: right;"><code>12,000</code> N·m/rad / <code>15.8</code> N·m·s/rad</td>
+</tr>
+<tr>
+<td><code>PULSE98-55G</code></td>
+<td style="text-align: right;"><code>0.03230</code></td>
+<td style="text-align: right;"><code>12,000</code> N·m/rad / <code>31.5</code> N·m·s/rad</td>
+<td style="text-align: right;"><code>48,000</code> N·m/rad / <code>63.0</code> N·m·s/rad</td>
+</tr>
+<tr>
+<td><code>PULSE115-60G</code></td>
+<td style="text-align: right;"><code>0.01303</code></td>
+<td style="text-align: right;"><code>5,000</code> N·m/rad / <code>13.0</code> N·m·s/rad</td>
+<td style="text-align: right;"><code>20,000</code> N·m/rad / <code>26.0</code> N·m·s/rad</td>
+</tr>
+<tr>
+<td><code>PULSE115-110G</code></td>
+<td style="text-align: right;"><code>0.05211</code></td>
+<td style="text-align: right;"><code>20,000</code> N·m/rad / <code>51.5</code> N·m·s/rad</td>
+<td style="text-align: right;"><code>80,000</code> N·m/rad / <code>103.0</code> N·m·s/rad</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Values target <span class="arithmatex">\(\omega_n \Delta t_c \approx 0.61\text{–}0.62\)</span> and <span class="arithmatex">\(\zeta \approx 0.80\)</span>. Scaling the exchange rate by <span class="arithmatex">\(s\)</span> scales maximum stable <span class="arithmatex">\(K_c\)</span> by <span class="arithmatex">\(s^2\)</span> and <span class="arithmatex">\(B_c\)</span> by <span class="arithmatex">\(s\)</span>.)</em></p>
+<h3 id="compliant-shaft-exchange-loop">Compliant-shaft exchange loop</h3>
+<p>Setting <code>telemetry_rate_hz = 1000.0</code> configures one <code>VirtualWorld.step(...)</code> call to advance exactly <code>20</code> internal ticks (<code>1.0 ms</code>):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">Rust</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">mujoco</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pulsar_sdk</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">ControlConfiguration</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">ControlParams</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">Mode</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">PulsarActuatorVirtual</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">TelemetryItems</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">VirtualWorld</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">KC</span> <span class="o">=</span> <span class="mf">5_000.0</span>  <span class="c1"># PULSE115-60G @ 1,000 Hz</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">BC</span> <span class="o">=</span> <span class="mf">13.0</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">model</span> <span class="o">=</span> <span class="n">mujoco</span><span class="o">.</span><span class="n">MjModel</span><span class="o">.</span><span class="n">from_xml_path</span><span class="p">(</span><span class="s2">"robot_scene.xml"</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">data</span> <span class="o">=</span> <span class="n">mujoco</span><span class="o">.</span><span class="n">MjData</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">model</span><span class="o">.</span><span class="n">opt</span><span class="o">.</span><span class="n">timestep</span> <span class="o">=</span> <span class="mf">0.001</span>  <span class="c1"># match dt = 1.0 ms (or 0.0005 with 2 sub-steps)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">joint_id</span> <span class="o">=</span> <span class="n">mujoco</span><span class="o">.</span><span class="n">mj_name2id</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">mujoco</span><span class="o">.</span><span class="n">mjtObj</span><span class="o">.</span><span class="n">mjOBJ_JOINT</span><span class="p">,</span> <span class="s2">"shoulder"</span><span class="p">)</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">qpos_adr</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">jnt_qposadr</span><span class="p">[</span><span class="n">joint_id</span><span class="p">]</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">dof_adr</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">jnt_dofadr</span><span class="p">[</span><span class="n">joint_id</span><span class="p">]</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">model</span><span class="o">.</span><span class="n">dof_armature</span><span class="p">[</span><span class="n">dof_adr</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># AUGUR already owns rotor + gearbox inertia</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">world</span> <span class="o">=</span> <span class="n">VirtualWorld</span><span class="p">()</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">shoulder</span> <span class="o">=</span> <span class="n">PulsarActuatorVirtual</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"PULSE115-60G"</span><span class="p">,</span> <span class="n">address</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="k">with</span> <span class="n">shoulder</span><span class="p">:</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="n">shoulder</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        <span class="n">ControlConfiguration</span><span class="p">(</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>            <span class="n">Mode</span><span class="o">.</span><span class="n">IMPEDANCE</span><span class="p">,</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>            <span class="p">(</span><span class="n">TelemetryItems</span><span class="o">.</span><span class="n">POSITION</span><span class="p">,</span> <span class="n">TelemetryItems</span><span class="o">.</span><span class="n">VELOCITY</span><span class="p">),</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>            <span class="n">telemetry_rate_hz</span><span class="o">=</span><span class="mf">1_000.0</span><span class="p">,</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>        <span class="p">)</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="p">)</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="n">shoulder</span><span class="o">.</span><span class="n">enable</span><span class="p">()</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    <span class="n">shoulder</span><span class="o">.</span><span class="n">set_command</span><span class="p">({</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>        <span class="n">ControlParams</span><span class="o">.</span><span class="n">COMMAND</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">,</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>        <span class="n">ControlParams</span><span class="o">.</span><span class="n">IMPEDANCE_STIFFNESS</span><span class="p">:</span> <span class="mf">400.0</span><span class="p">,</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>        <span class="n">ControlParams</span><span class="o">.</span><span class="n">IMPEDANCE_DAMPING</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">,</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>        <span class="n">ControlParams</span><span class="o">.</span><span class="n">IMPEDANCE_INERTIA</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    <span class="p">})</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>    <span class="n">data</span><span class="o">.</span><span class="n">qpos</span><span class="p">[</span><span class="n">qpos_adr</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>    <span class="n">data</span><span class="o">.</span><span class="n">qvel</span><span class="p">[</span><span class="n">dof_adr</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>    <span class="n">mujoco</span><span class="o">.</span><span class="n">mj_forward</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1_000</span><span class="p">):</span>  <span class="c1"># 1.0 s of co-simulation</span>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>        <span class="n">telem</span> <span class="o">=</span> <span class="n">shoulder</span><span class="o">.</span><span class="n">read_telemetry</span><span class="p">(</span>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>            <span class="p">(</span><span class="n">TelemetryItems</span><span class="o">.</span><span class="n">POSITION</span><span class="p">,</span> <span class="n">TelemetryItems</span><span class="o">.</span><span class="n">VELOCITY</span><span class="p">)</span>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>        <span class="p">)</span>
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>        <span class="n">q_dt</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">telem</span><span class="p">[</span><span class="n">TelemetryItems</span><span class="o">.</span><span class="n">POSITION</span><span class="p">])</span>
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>        <span class="n">v_dt</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">telem</span><span class="p">[</span><span class="n">TelemetryItems</span><span class="o">.</span><span class="n">VELOCITY</span><span class="p">])</span>
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>        <span class="n">tau_c</span> <span class="o">=</span> <span class="n">KC</span> <span class="o">*</span> <span class="p">(</span><span class="n">q_dt</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">qpos</span><span class="p">[</span><span class="n">qpos_adr</span><span class="p">]))</span> <span class="o">+</span> <span class="n">BC</span> <span class="o">*</span> <span class="p">(</span>
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>            <span class="n">v_dt</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">qvel</span><span class="p">[</span><span class="n">dof_adr</span><span class="p">])</span>
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>        <span class="p">)</span>
+</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>
+</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>        <span class="c1"># Advances 1.0 ms (20 AUGUR ticks) at 1,000 Hz telemetry cadence</span>
+</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>        <span class="n">world</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">loads_by_address</span><span class="o">=</span><span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="n">tau_c</span><span class="p">})</span>
+</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>
+</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>        <span class="n">data</span><span class="o">.</span><span class="n">qfrc_applied</span><span class="p">[</span><span class="n">dof_adr</span><span class="p">]</span> <span class="o">=</span> <span class="n">tau_c</span>
+</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>        <span class="n">mujoco</span><span class="o">.</span><span class="n">mj_step</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>
+</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>    <span class="n">shoulder</span><span class="o">.</span><span class="n">disable</span><span class="p">()</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-rust highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">BTreeMap</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">use</span><span class="w"> </span><span class="n">pulsar_rs_sdk</span><span class="p">::{</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">PulsarActuatorVirtual</span><span class="p">,</span><span class="w"> </span><span class="n">TelemetryItem</span><span class="p">,</span><span class="w"> </span><span class="n">VirtualWorld</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">};</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">const</span><span class="w"> </span><span class="n">KC</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5_000.0</span><span class="p">;</span><span class="w"> </span><span class="c1">// PULSE115-60G @ 1,000 Hz</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">const</span><span class="w"> </span><span class="n">BC</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">13.0</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">fn</span><span class="w"> </span><span class="nf">coupling_step</span><span class="p">(</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="n">world</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">VirtualWorld</span><span class="p">,</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="n">joint</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">PulsarActuatorVirtual</span><span class="p">,</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="n">joint_addr</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">,</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="n">q_mj</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="n">v_mj</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">pulsar_rs_sdk</span><span class="p">::</span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="c1">// 1. Read Digital Twin shaft state</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">telem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">joint</span><span class="p">.</span><span class="n">read_telemetry</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="n">TelemetryItem</span><span class="p">::</span><span class="n">Position</span><span class="p">,</span><span class="w"> </span><span class="n">TelemetryItem</span><span class="p">::</span><span class="n">Velocity</span><span class="p">])</span><span class="o">?</span><span class="p">;</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">q_dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">telem</span><span class="p">[</span><span class="o">&amp;</span><span class="n">TelemetryItem</span><span class="p">::</span><span class="n">Position</span><span class="p">].</span><span class="n">as_f64</span><span class="p">();</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">v_dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">telem</span><span class="p">[</span><span class="o">&amp;</span><span class="n">TelemetryItem</span><span class="p">::</span><span class="n">Velocity</span><span class="p">].</span><span class="n">as_f64</span><span class="p">();</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">    </span><span class="c1">// 2. Compute compliant-shaft coupling torque</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">tau_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KC</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">q_dt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">q_mj</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">BC</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">v_dt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v_mj</span><span class="p">);</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">    </span><span class="c1">// 3. Advance VirtualWorld by one 1,000 Hz exchange interval (20 ticks = 1.0 ms)</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">loads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BTreeMap</span><span class="p">::</span><span class="n">from</span><span class="p">([(</span><span class="n">joint_addr</span><span class="p">,</span><span class="w"> </span><span class="n">tau_c</span><span class="p">)]);</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">    </span><span class="n">world</span><span class="p">.</span><span class="n">step_with_loads</span><span class="p">(</span><span class="o">&amp;</span><span class="n">loads</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">    </span><span class="c1">// 4. Assign +tau_c to MuJoCo (data.qfrc_applied[dof] = tau_c) and call mj_step()</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">tau_c</span><span class="p">)</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="p">}</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>For multi-joint robots, compute <span class="arithmatex">\(\tau_c\)</span> for every coupled joint, pass all loads in a single <code>world.step(loads_by_address=...)</code> / <code>world.step_with_loads(...)</code> (or <code>loads_by_name</code> / <code>step_with_loads_and_names(...)</code>) call, assign all coupled <code>data.qfrc_applied[dof]</code> entries, and step MuJoCo once per exchange (or sub-step <code>round(dt / model.opt.timestep)</code> times for stiff free-body contacts).</p>
+<p>Because <span class="arithmatex">\(K_c\)</span> sits in series with impedance stiffness <span class="arithmatex">\(K\)</span>, the effective link stiffness is <span class="arithmatex">\(K_{\text{eff}} = (K \cdot K_c) / (K + K_c)\)</span>. Raise the exchange rate to <code>2,000 Hz</code> if stiffer tracking under high loads is required.</p>
+<hr />
+<h2 id="validation">Validation</h2>
+<p>Validate every robot model and coupling implementation with:</p>
+<ol>
+<li><strong>No-load motion</strong> matching the standalone AUGUR actuator;</li>
+<li><strong>Joint-load direction and magnitude checks</strong> (gravity / passivity in <code>TORQUE</code> mode with <code>0.0 N·m</code> command);</li>
+<li><strong>Constant external torque tests</strong>;</li>
+<li><strong>Trajectory convergence</strong> as the exchange rate increases (e.g. 500, 1,000, and 2,000 Hz);</li>
+<li><strong>Bounded uncommanded energy</strong> and passive settling;</li>
+<li><strong>Multi-joint cross-inertial coupling</strong>;</li>
+<li><strong>Finite contact loads</strong>, bounded penetration, and converging contact trajectories (and free-body momentum transfer when using compliant-shaft coupling);</li>
+<li><strong>Joint-limit and collision behavior</strong>.</li>
+</ol>
+<p>See <a href="../robot_modelling/">Robot modelling</a> for constructing the external robot model in URDF, MJCF, SDF, OpenUSD, or another simulator format.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Index">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Index
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../robot_modelling/" class="md-footer__link md-footer__link--next" aria-label="Next: Robot modelling">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Robot modelling
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 PULSAR HRI
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/PulsarHRI" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "navigation.indexes", "navigation.top", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../assets/javascripts/external-links.js"></script>
+      
+        <script src="../../assets/javascripts/bus-utilization.js"></script>
+      
+        <script src="../../assets/javascripts/docs-version-label.js"></script>
+      
+    
+  </body>
+</html>
