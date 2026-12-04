@@ -23,35 +23,30 @@ Do not post credentials, private packages, serial numbers, or other sensitive in
 
 ### Which interface should I use first?
 
-Use [Pulsar App](pulsar_app/index.md) for one physical actuator without code, direct USB with [Pulsar Python SDK](quickstart/sdk_usb.md) for Python development, CAN FD for several physical actuators, and `VirtualWorld` when no hardware is available and you want to explore the actuator's performance to your specific project.
+Use [Pulsar App](pulsar_app/index.md) for one physical actuator without code, direct USB with [Pulsar SDK (Python or Rust)](quickstart/sdk_usb.md) for single-actuator programming, CAN FD for several physical actuators, and `VirtualWorld` when no hardware is available and you want to develop against AUGUR Digital Twins.
 
 ### Which firmware is required by Pulsar SDK?
 
-Physical actuators require firmware 2.0.4 or newer. [Update Firmware](firmware/index.md) if an update is needed.
-
-### Is macOS supported?
-
-No. Current supported hosts are Linux x86_64, Linux ARM64, and Windows x86_64.
-
-### Does Pulsar App control virtual actuators?
-
-No. Pulsar App currently controls one physical actuator at a time through USB. Use Pulsar SDK for other phsycal/virtual actuators needs.
-
-## Do you support EtherCAT?
-
-EtherCAT support is planned for Q1 2027 through native board integration, or through an EtherCAT-to-CAN adapter if you own CAN-based Pulsar Actuator.
+**Pulsar Python SDK `3.1.0`** and **Pulsar Rust SDK `1.1.0`** require physical actuator firmware **`2.2.5` or newer** (and CAN adapter firmware **`2.1.3` or newer** for typed CAN adapter diagnostics). For actuators running firmware below `2.2.5`, select version **`3.0.0`** in the documentation version dropdown or [update firmware](firmware/index.md).
 
 ### Where are the Rust SDK docs?
 
-The Pulsar Rust SDK is coming soon. Its section will be expanded when the crate, examples, and reference are released.
+**Pulsar Rust SDK `1.1.0`** is documented side-by-side with Python throughout [Pulsar SDK (Python & Rust)](sdk/index.md), with installation instructions in [Install](sdk/install.md) and a dedicated [Rust API reference](sdk/rust_api_reference.md).
 
-## Open Pulsar Python SDK issues
+### Is macOS supported?
 
-The following issues are currently tracked for Pulsar Python SDK and will be fixed in a future release:
+No. Currently supported hosts are Linux `x86_64`, Linux `aarch64`, and Windows `x86_64`.
 
-- **#1 — Reconnect isolation:** queued transport-loss handling affects a newly reconnected actuator session.
-- **#2 — Physical-domain validation:** `PulsarActuatorReal` doesn't reject `VirtualWorld` as a domain.
-- **#3 — Stale telemetry recovery:** enable() is allowed to recover the actuators to operational state without clearing the faults first.
-- **#4 — Co-simulation ergonomics:** a future bulk exchange helper should return elapsed ticks and telemetry while retaining the low-level `step()` API.
+### Does Pulsar App control virtual actuators?
+
+No. Pulsar App controls one physical actuator at a time over direct USB. Use [Pulsar SDK](sdk/index.md) for multiple actuators, CAN FD, or virtual actuators.
+
+### Do you support EtherCAT?
+
+EtherCAT support is planned for Q1 2027 through native board integration, or through an EtherCAT-to-CAN adapter for CAN-based PULSE actuators.
+
+## Known limitations
+
+- **Co-simulation ergonomics:** a future bulk exchange helper may return elapsed ticks and telemetry directly while retaining the low-level `VirtualWorld.step()` API.
 
 For help with a current application, use [Support](#support) or open an issue in the [Developer Hub repository](https://github.com/PulsarHRI/pulsarhri.github.io/issues).

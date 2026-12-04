@@ -1,28 +1,26 @@
-Pulsar Python SDK
+Pulsar Python SDK · 3.1.0
 { .pulsar-home-eyebrow }
 
-# API reference
+# Python API reference
 
-Public types exported by:
+Public types exported by **Pulsar Python SDK `3.1.0`**:
 
 ```python
 from pulsar_sdk import ...
 ```
 
-Start with [Core concepts and workflow](core_workflow.md) for object ownership and the normal lifecycle. Use this page for exact constructors, methods, records, enum values, and exceptions.
+Start with [Core concepts and workflow](core_workflow.md) for object ownership and lifecycle. For the Rust SDK (`1.1.0`), see [Rust API reference](rust_api_reference.md).
 
 ## Browse the API
 
 | Area | Contents |
 | --- | --- |
-| [Domains](#domains) | USB, CAN, and virtual execution domains |
-| [Actuators](#actuators) | Common, physical, and virtual actuator APIs |
-| [Groups](#groups) and [platforms](#platforms) | Multi-actuator composition and lifecycle |
-| [Records](#records) | Configuration, status, diagnostics, and results |
+| [Domains](#domains) | USB, CAN (including adapter status), and virtual execution domains |
+| [Actuators](#actuators) | Common, physical (`>= 2.2.5` safety/watchdog), and virtual actuator APIs |
+| [Groups](#groups) and [platforms](#platforms) | Multi-actuator composition, callbacks, and safety |
+| [Records](#records) | Configuration, status, diagnostics, CAN adapter status, and results |
 | [Enumerations](#enumerations) | Lifecycle, modes, diagnostics, parameters, telemetry, and capabilities |
 | [Exceptions](#exceptions) | SDK exception hierarchy |
-
-The right-side table of contents lists each API area and public type.
 
 ## Diagrams
 
@@ -50,17 +48,10 @@ DiagnosticCallback = Callable[
 ]
 ```
 
-An actuator-level telemetry callback has this signature:
+Standalone actuator callbacks:
 
-```python
-Callable[[int | None, Telemetry], None]
-```
-
-An actuator-level diagnostic callback has this signature:
-
-```python
-Callable[[Actuator, ActuatorDiagnostic], None]
-```
+- Telemetry callback: `Callable[[int | None, Telemetry], None]`
+- Diagnostic callback: `Callable[[Actuator, ActuatorDiagnostic], None]`
 
 ## Domains
 
@@ -70,23 +61,14 @@ Callable[[Actuator, ActuatorDiagnostic], None]
 ExecutionDomain(*, logger: logging.Logger | None = None)
 ```
 
-Base class for one transport or simulation clock. It also owns the callback worker, telemetry watchdog, and actuator leases.
+Base class for one transport or simulation clock. Owns the callback worker, telemetry watchdog, and connected actuator leases. Supports `with`.
 
-#### Properties
-
-- `capabilities: Capability`
-- `connection_state: ConnectionState`
-- `is_connected: bool`
-
-#### Methods
-
-- `supports(capability: Capability) -> bool` — Return whether the domain advertises the capability.
-- `connect() -> None` — Explicitly keep the domain open. Repeated calls are safe.
-- `disconnect() -> None` — Release the explicit connection. Raises `ResourceBusyError` while connected actuators still use the domain.
-- `sync() -> FeatureResult` — Reset telemetry timestamps and counters for the domain when supported.
-- `reset_telemetry_timestamp() -> FeatureResult` — Same operation as `sync()`.
-
-The class supports `with`; entering connects and exiting disconnects.
+- **Properties**: `capabilities: Capability`, `connection_state: ConnectionState`, `is_connected: bool`
+- **Methods**:
+  - `supports(capability: Capability) -> bool`
+  - `connect() -> None`
+  - `disconnect() -> None` — raises `ResourceBusyError` while connected actuators still use the domain.
+  - `sync() -> FeatureResult` / `reset_telemetry_timestamp() -> FeatureResult`
 
 ### `PcpOverCan`
 
@@ -94,62 +76,48 @@ The class supports `with`; entering connects and exiting disconnects.
 PcpOverCan(
     port: str | None = None,
     *,
+    brs: bool = True,
     logger: logging.Logger | None = None,
 )
 ```
 
-PCP domain for one USB-to-CAN adapter.
+PCP domain for one USB-to-CAN adapter. Valid CAN addresses lie in `16..16382` and must be unique within the domain.
 
-- `list_ports() -> tuple[str, ...]` — List detected Pulsar serial ports.
-- `scan(start_address=16, end_address=255, *, timeout_s=0.12) -> tuple[int, ...]` — Probe the inclusive address range. The domain connects automatically if needed.
-- `set_can_brs_enabled(enabled: bool) -> None` — Update connected actuators while output is inactive. Enabling BRS is verified and rolled back on failure.
-
-CAN actuator addresses must be unique within the domain and lie in `16..16382`. Scan bounds use the same range, `start_address` must not exceed `end_address`, and `timeout_s` must be finite and positive.
+- `list_ports() -> tuple[str, ...]` — list detected Pulsar serial ports.
+- `scan(start_address=16, end_address=255, *, timeout_s=0.12) -> tuple[int, ...]` — broadcast one ping and return responding addresses in bounds.
+- `scan_devices(*, timeout_s=0.12) -> tuple[tuple[int, DeviceInfo], ...]` — broadcast one ping and return `(address, DeviceInfo)` for every responding CAN actuator.
+- `read_adapter_info(*, timeout_s=0.1) -> DeviceInfo` — query source/target zero for the adapter's own identity (cached per connection session).
+- `read_can_status(page: int, *, timeout_s=0.1) -> CanStatusPage` — read exact version-1 adapter status page `0`, `1`, or `2` (adapter firmware `>= 2.1.3`).
+- `read_can_status_snapshot(*, timeout_s=0.1, generation_retries=2) -> CanAdapterStatus` — read pages `0–2` with bounded generation-mismatch retries and `100 ms` snapshot-cadence caching.
+- `set_can_brs_enabled(enabled: bool) -> None` — persist BRS policy or update connected actuators while output is inactive.
+- Helper function `uint32_counter_delta(current: int, previous: int) -> int` — modulo-`2^32` counter difference within one connection session.
 
 ### `PcpOverUsb`
 
 ```python
-PcpOverUsb(
-    port: str | None = None,
-    *,
-    logger: logging.Logger | None = None,
-)
+PcpOverUsb(port: str | None = None, *, logger: logging.Logger | None = None)
 ```
 
-Direct-USB domain for exactly one actuator at address `0`.
-
-- `list_ports() -> tuple[str, ...]` — List detected Pulsar serial ports.
+Direct-USB domain for one actuator at address `0`. Provides `list_ports() -> tuple[str, ...]`.
 
 ### `VirtualWorld`
 
 ```python
 VirtualWorld(
     *,
-    time_step_hz: float = 20_000,
+    time_step_hz: float = 20_000.0,
     assets_path: str | Path | None = None,
     logger: logging.Logger | None = None,
 )
 ```
 
-Deterministic digital-twin domain. The current model assets require exactly `20_000` Hz.
+Deterministic `20,000 Hz` (`50 µs`) digital-twin simulation domain.
 
-#### Attributes
-
-- `time_step_hz: float`
-- `time_step_s: float`
-- `assets_path: Path | None` — Explicit asset root, if supplied.
-- `simulation_time_s: float`
-- `simulation_step_count: int`
-
-#### Methods
-
-- `scan() -> tuple[str, ...]` — Return available packaged models for the current host. Current supported names are `P90`, `P100`, `PULSE98-30G`, `PULSE98-55G`, `PULSE115-60G`, and `PULSE115-110G`.
-- `sync() -> FeatureResult` — Reset virtual telemetry timestamps and counters without resetting plant physics.
-- `step(*, loads_by_address: Mapping[int, float] | None = None) -> None` — Advance connected models to the earliest next telemetry event and wait for due callbacks. If no periodic telemetry is configured, advance one model tick.
-
-Without `assets_path`, lookup checks `PULSAR_ASSETS_PATH`, then the active Conda prefix and Python environment prefix under `share/pulsar-assets` and `Library/share/pulsar-assets`.
-
-Loads must be finite numbers keyed by connected virtual actuator address.
+- **Attributes**: `time_step_hz: float`, `time_step_s: float`, `assets_path: Path | None`, `simulation_time_s: float`, `simulation_step_count: int`
+- **Methods**:
+  - `scan() -> tuple[str, ...]` — list installed supported models (`P90`, `P100`, `PULSE98-30G`, `PULSE98-55G`, `PULSE115-60G`, `PULSE115-110G`).
+  - `sync() -> FeatureResult` — reset telemetry timestamps/counters without resetting plant physics.
+  - `step(*, loads_by_address: Mapping[int, float] | None = None, loads_by_name: Mapping[str, float] | None = None) -> None` — advance connected models to the next periodic telemetry event (or one `50 µs` tick if periodic telemetry is disabled) and run due callbacks.
 
 ## Actuators
 
@@ -167,73 +135,23 @@ Actuator(
 )
 ```
 
-Backend-neutral actuator contract. Most users create `PulsarActuatorReal` or `PulsarActuatorVirtual` instead.
+Backend-neutral actuator contract. Supports `with` (connects on enter; normal exit disconnects cleanly; exception exit applies state-aware safety).
 
-`diagnostic_actions` maps named `DiagnosticFlag` values to safety actions. Defaults are:
-
-- `DiagnosticFlag.OVERTEMPERATURE` → `LIMIT_TORQUE`
-- `DiagnosticFlag.INTERNAL_ENCODER_ERROR` and `EXTERNAL_ENCODER_ERROR` → `INIT_CONFIG`
-- other unmapped error diagnostics → `DEFAULT_SAFETY`
-
-Map a diagnostic to `DO_NOTHING` to keep it report-only: callbacks and `status.diagnostic` still update, but it does not fault, inhibit, pause, propagate safety, or block direct commands/enabling. Mapping every `DiagnosticFlag` provides the explicit destructive-testing configuration.
-
-`diagnostic_damping` must be `None` or a finite positive value.
-
-#### Properties
-
-- `domain: ExecutionDomain` — Owning domain.
-- `address: int | None` — Read-only transport or virtual identifier.
-- `capabilities: Capability`
-- `connection_state: ConnectionState`
-- `is_connected: bool`
-- `status: ActuatorStatus` — Includes the current and last observed operating state, connection, health, diagnostic, safety, and recovery information.
-- `mode: Mode | None`
-- `info: DeviceInfo`
-- `dropped_telemetry_packets: int` — Pending actuator callback packets replaced by newer packets.
-
-#### Lifecycle and control
-
-- `connect() -> None` — Connect the actuator and acquire its domain.
-- `disconnect() -> None` — Request the backend safe disconnect state and release the domain lease.
-- `configure(configuration: ControlConfiguration) -> None` — Apply mode and periodic telemetry configuration in `INIT_CONFIG` or `CONFIG_AND_TELEM`.
-- `set_mode(mode: Mode) -> None` — Change mode while drive output is inactive. The cached mode changes only after the backend update succeeds.
-- `switch_to(state: State) -> None` — Request `INIT_CONFIG`, `CONFIG_AND_TELEM`, or `DRIVE_ACTIVE`. `UNKNOWN` cannot be requested.
-- `sync() -> FeatureResult` — Move to `CONFIG_AND_TELEM` when needed, then synchronize the whole domain.
-- `enable() -> None` — Check configuration and diagnostics, synchronize when required, and enter `DRIVE_ACTIVE`.
-- `disable() -> None` — Enter `CONFIG_AND_TELEM`.
-- `set_command(command: float | Mapping[ControlParams, float]) -> None` — Send a primary command or a validated mode-specific control mapping in `DRIVE_ACTIVE`. A mapping must include `ControlParams.COMMAND`; omitted optional packet fields remain unchanged by firmware.
-
-When the actuator belongs to a group, lifecycle and configuration operations are routed through that group.
-
-#### Telemetry and callbacks
-
-- `read_telemetry(items: Iterable[TelemetryItems]) -> Telemetry` — Read a snapshot in `CONFIG_AND_TELEM` or `DRIVE_ACTIVE`.
-- `set_telemetry_callback(callback: Callable[[int | None, Telemetry], None] | None) -> None` — Register or remove an actuator callback. One callback may run while one newest packet waits.
-- `set_diagnostic_callback(callback: Callable[[Actuator, ActuatorDiagnostic], None] | None) -> None` — Register or remove an actuator diagnostic callback.
-
-#### Parameters and optional features
-
-- `read_parameters(parameters: Iterable[Parameters]) -> dict[Parameters, int | float]`
-- `set_parameters(parameters: Mapping[Parameters, int | float]) -> None` — Allowed only while drive output is inactive.
-- `set_torque_gain_preset(preset: TorqueGainPreset) -> FeatureResult`
-- `set_velocity_gain_preset(preset: VelocityGainPreset) -> FeatureResult`
-- `zero_position() -> FeatureResult` — Allowed in `CONFIG_AND_TELEM` or `DRIVE_ACTIVE`. Position and impedance modes reset the COMMAND to zero to avoid sudden motion.
-- `identify() -> FeatureResult`
-- `set_address(address: int) -> FeatureResult`
-- `save_parameters() -> FeatureResult`
-- `enter_bootloader() -> FeatureResult`
-- `supports(capability: Capability) -> bool`
-
-Unsupported optional operations return `FeatureResult(UNSUPPORTED, ...)` unless the operation is invalid for the current lifecycle state.
-
-#### Fault and diagnostic methods
-
-- `clear_faults() -> bool` — Verify current diagnostics, clear retained SDK faults when possible, and restore thermal torque limits after `OVERTEMPERATURE` clears. Returns `False` while a mapped diagnostic remains active.
-- `recover() -> None` — Recover a diagnostic whose selected action entered `INIT_CONFIG`. This is not a general host-fault clear method.
-- `resume() -> None` — Resume a healthy standalone actuator. If output is inactive, this runs the normal enable checks before entering `DRIVE_ACTIVE`. A grouped actuator routes the call through its group.
-- `override_diagnostic_safety(flags: Iterable[DiagnosticFlag]) -> None` — Bypass SDK safety for currently active named diagnostics. Overrides expire when those diagnostics clear. This is a dangerous operation.
-
-The class supports `with`; entering connects and exiting disconnects.
+- **Properties**: `domain`, `address`, `capabilities`, `connection_state`, `is_connected`, `status: ActuatorStatus`, `mode: Mode | None`, `info: DeviceInfo`, `dropped_telemetry_packets: int`
+- **Lifecycle & control**: `connect()`, `disconnect()`, `configure(configuration)`, `set_mode(mode)`, `switch_to(state)`, `request_state(state)`, `sync() -> FeatureResult`, `enable()`, `disable()`, `set_command(command: float | Mapping[ControlParams, float])`
+- **Telemetry & callbacks**: `read_telemetry(items) -> Telemetry`, `set_telemetry_callback(callback | None)`, `set_diagnostic_callback(callback | None)`
+- **Parameters & optional features**:
+  - `read_parameters(parameters) -> dict[Parameters, int | float]`
+  - `set_parameters(parameters)` — allowed while output is inactive, or during `DRIVE_ACTIVE` when every key is one of the 9 limit parameters (`TORQUE_LIMIT`, `POSITION_LIMIT_MIN`/`MAX`, `VELOCITY_LIMIT_MIN`/`MAX`, `POSITION_PROFILE_VELOCITY_MIN`/`MAX`, `VELOCITY_PROFILE_ACCELERATION_MIN`/`MAX`). Physical calls accept at most 12 entries.
+  - `set_torque_gain_preset(preset) -> FeatureResult`, `set_velocity_gain_preset(preset) -> FeatureResult`
+  - `zero_position() -> FeatureResult`, `identify() -> FeatureResult`, `set_address(address) -> FeatureResult`, `save_parameters() -> FeatureResult`, `enter_bootloader() -> FeatureResult`, `supports(capability) -> bool`
+- **Safety & recovery**:
+  - `set_error_action(action: ControllerErrorAction)` — configure uniform error-level safety action before `connect()` or while output is inactive.
+  - `set_diagnostic_action(flag: DiagnosticFlag, action: ControllerErrorAction)` — configure per-flag diagnostic safety action while output is inactive.
+  - `set_diagnostic_damping(damping: float | None)` — configure damped-release damping while output is inactive.
+  - `clear_faults() -> bool` — transmit `CLEAR_ERRORS`, verify fresh diagnostics, clear retained faults without stopping an active firmware safety response.
+  - `resume()` / `recover()` — verify configured mode and authorize fresh commands after `clear_faults()`.
+  - `override_diagnostic_safety(flags)` — bypass SDK safety for currently active diagnostics *(dangerous)*.
 
 ### `PulsarActuatorReal`
 
@@ -244,17 +162,17 @@ PulsarActuatorReal(
     *,
     diagnostic_actions: Mapping[DiagnosticFlag, ControllerErrorAction] | None = None,
     diagnostic_damping: float | None = None,
+    commands_timeout_ms: int | None = None,
+    commands_timeout_action: ControllerErrorAction | None = None,
+    auto_clear_faults: bool = False,
     logger: logging.Logger | None = None,
 )
 ```
 
-Physical actuator using Pulsar Communication Protocols (PCP).
+Physical actuator over `PcpOverUsb` (address `0`) or `PcpOverCan` (address `16..16382`). Rejects `VirtualWorld`.
 
-- `info` reports model and firmware version.
-- Physical state requests complete only after the requested state is observed.
-- Connection reads and caches maximum torque and the current torque limit for thermal safety.
-- CAN-backed actuators advertise `ADDRESS_CHANGE`; USB-backed actuators do not.
-- Physical maintenance methods may return `UNCONFIRMED` because transmission has no dedicated acknowledgement.
+- On firmware `>= 2.2.5`, connecting automatically applies `DAMPED_RELEASE` and a `500 ms` command freshness timeout unless overridden via `commands_timeout_ms` / `commands_timeout_action` or `ControlConfiguration.control_rate_hz`.
+- `auto_clear_faults=False` (default) preserves an active latched firmware safety response on connect.
 
 ### `PulsarActuatorVirtual`
 
@@ -270,15 +188,7 @@ PulsarActuatorVirtual(
 )
 ```
 
-Generated digital-twin actuator.
-
-- `model: str` — Requested model name.
-- `info` reports the model name and generated model version.
-- An omitted address is allocated monotonically within the world.
-- Explicit addresses must be unique integers in `0..16382`.
-- The plant remains enabled as a passive zero-torque model in `INIT_CONFIG` and `CONFIG_AND_TELEM`, so external loads can still move it.
-- Telemetry is not available in `INIT_CONFIG`.
-- `identify()` returns `UNSUPPORTED`.
+AUGUR Digital Twin actuator inside `VirtualWorld`. Omitted `address` is allocated monotonically.
 
 ## Groups
 
@@ -296,358 +206,143 @@ ActuatorGroup(
 )
 ```
 
-A named set of actuators that share one domain and one control mode. The group name, member mapping, and every member name must be non-empty; members must be distinct actuator objects from one domain.
+Named cohort of actuators sharing one domain and one control mode. Supports `with`.
 
-`telemetry_timeout_s` and a non-`None` `controller_timeout_s` must be finite and positive. Set `controller_timeout_s=None` to disable the callback deadline.
-
-#### Properties
-
-- `name: str`
-- `actuators: Mapping[str, Actuator]` — Read-only view.
-- `domain: ExecutionDomain`
-- `connection_state: ConnectionState`
-- `is_connected: bool`
-- `controller_state: ControllerState`
-- `status: GroupStatus`
-
-#### Lifecycle
-
-- `connect() -> None` — Connect every member; roll back earlier connections if a later member fails.
-- `disconnect() -> None` — Stop callbacks, apply output-inactive safety where needed, and release group leases.
-- `close(*, disconnect_actuators: bool = True) -> None` — Disconnect, detach members, and make the group unusable.
-- `configure(configuration: ControlConfiguration) -> None` — Apply one configuration to every member. A partial failure invalidates the group configuration until the whole group is configured again.
-- `set_mode(mode: Mode) -> None` — Change every member while all drives are inactive.
-- `switch_to(state: State) -> None` — Request one state for every member and report aggregate failure.
-- `sync() -> FeatureResult` — Enter `CONFIG_AND_TELEM` where needed and synchronize the shared domain.
-- `reset_telemetry_timestamp() -> FeatureResult` — Same operation as `sync()`.
-- `enable() -> None` — Check faults and diagnostics, synchronize when required, then enable every member. Failure attempts rollback to `CONFIG_AND_TELEM`.
-- `disable() -> None` — Move every member to `CONFIG_AND_TELEM`.
-- `zero_position() -> dict[str, FeatureResult]` — Zero every member in `CONFIG_AND_TELEM` or `DRIVE_ACTIVE`.
-
-#### Commands, parameters, and presets
-
-- `set_commands(commands: ControlBatch) -> None` — Validate a selected member batch before the first write. Each member mapping accepts the same mode-specific `ControlParams` as standalone `set_command()`.
-- `read_parameters(parameters: Mapping[str, Iterable[Parameters]]) -> dict[str, dict[Parameters, int | float]]`
-- `set_parameters(parameters: Mapping[str, Mapping[Parameters, int | float]] | Mapping[Parameters, int | float], *, unify: bool = False) -> None`
-- `set_torque_gain_presets(presets: Mapping[str, TorqueGainPreset] | TorqueGainPreset, *, unify: bool = False) -> dict[str, FeatureResult]`
-- `set_velocity_gain_presets(presets: Mapping[str, VelocityGainPreset] | VelocityGainPreset, *, unify: bool = False) -> dict[str, FeatureResult]`
-- `save_parameters() -> dict[str, FeatureResult]`
-
-With `unify=False`, mappings are keyed by actuator name. With `unify=True`, one flat parameter map or one preset is applied to every member.
-
-#### Callbacks and recovery
-
-- `set_control_callback(callback: ControlCallback | None) -> None`
-- `set_diagnostic_callback(callback: DiagnosticCallback | None) -> None`
-- `clear_faults() -> bool` — Attempt every member, then clear group fault state only when all checks pass.
-- `resume() -> None` — Resume callback control after faults are clear and telemetry is fresh. If output is already active, it is not cycled.
-- `recover() -> None` — Recover members whose diagnostic action selected `INIT_CONFIG`.
-- `raise_for_host_error() -> None` — Raise `ControllerFaultError` when a host fault is latched.
-
-The class supports `with`; entering connects and exiting disconnects.
+- **Properties**: `name`, `actuators`, `domain`, `connection_state`, `is_connected`, `controller_state`, `status: GroupStatus`
+- **Lifecycle**: `connect()`, `disconnect()`, `close(disconnect_actuators=True)`, `configure(configuration)`, `set_mode(mode)`, `switch_to(state)`, `request_state(state)`, `sync()`, `reset_telemetry_timestamp()`, `enable()`, `disable()`, `zero_position()`
+- **Commands & parameters**: `set_commands(commands)`, `read_parameters(parameters)`, `set_parameters(parameters, *, unify=False)`, `set_torque_gain_presets(presets, *, unify=False)`, `set_velocity_gain_presets(presets, *, unify=False)`, `save_parameters()`
+- **Callbacks, safety & recovery**: `set_control_callback(cb | None)`, `set_diagnostic_callback(cb | None)`, `set_error_action(action)`, `set_diagnostic_action(flag, action)`, `clear_faults() -> bool`, `resume()`, `recover()`, `raise_for_host_error()`
 
 ## Platforms
 
 ### `Platform`
 
 ```python
-Platform(
-    groups: Mapping[str, ActuatorGroup],
-    *,
-    logger: logging.Logger | None = None,
-)
+Platform(groups: Mapping[str, ActuatorGroup], *, logger: logging.Logger | None = None)
 ```
 
-Top-level composition for lifecycle and safety across one or more domains. The group mapping and every platform group name must be non-empty. A group object cannot appear twice or already belong to another platform.
+Coordinates multiple named groups across one or more domains. Supports `with`.
 
-#### Properties
-
-- `groups: Mapping[str, ActuatorGroup]` — Read-only view.
-- `domains: tuple[ExecutionDomain, ...]` — Unique domains in group order.
-- `connection_state: ConnectionState` — Live aggregate. `FAULTED` takes priority, followed by `PARTIAL` and transition states.
-- `is_connected: bool`
-- `status: dict[str, GroupStatus]`
-
-#### Lifecycle
-
-- `connect() -> None` — Connect every group and roll back earlier groups on failure.
-- `disconnect() -> None` — Attempt every group and report incomplete shutdown.
-- `close() -> None` — Disconnect and detach groups. Groups and actuators remain reusable.
-- `configure(configurations: Mapping[str, ControlConfiguration]) -> None` — Requires exactly one configuration per group.
-- `set_modes(modes: Mapping[str, Mode]) -> None` — Requires exactly one mode per group.
-- `switch_to(state: State) -> None` — Attempt every group, then report aggregate failure.
-- `sync() -> dict[ExecutionDomain, FeatureResult]` — Prepare groups and synchronize each domain independently.
-- `reset_telemetry_timestamp() -> dict[ExecutionDomain, FeatureResult]` — Same operation as `sync()`.
-- `enable() -> None` — Enable groups in order. On failure, attempt to disable every group already enabled.
-- `disable() -> None` — Attempt every group before reporting failures.
-- `zero_position() -> dict[str, dict[str, FeatureResult]]`
-
-#### Commands, parameters, and presets
-
-- `set_commands(commands: Mapping[str, ControlBatch]) -> None` — Validate all selected groups before the first platform write. Nested actuator mappings accept the same mode-specific `ControlParams` as standalone `set_command()`.
-- `read_parameters(parameters: Mapping[str, Mapping[str, Iterable[Parameters]]]) -> dict[str, dict[str, dict[Parameters, int | float]]]`
-- `set_parameters(parameters: Mapping[str, Mapping[str, Mapping[Parameters, int | float]]] | Mapping[Parameters, int | float], *, unify: bool = False) -> None`
-- `set_torque_gain_presets(presets: Mapping[str, Mapping[str, TorqueGainPreset]] | TorqueGainPreset, *, unify: bool = False) -> dict[str, dict[str, FeatureResult]]`
-- `set_velocity_gain_presets(presets: Mapping[str, Mapping[str, VelocityGainPreset]] | VelocityGainPreset, *, unify: bool = False) -> dict[str, dict[str, FeatureResult]]`
-- `save_parameters() -> dict[str, dict[str, FeatureResult]]`
-
-Nested mappings preserve `group_name -> actuator_name -> value`. `unify=True` applies one parameter map or preset across all represented actuators and domains.
-
-#### Callbacks and recovery
-
-- `set_control_callback(callback: ControlCallback | None) -> None` — Register the same callback on every group. Calls remain independent per group.
-- `set_diagnostic_callback(callback: DiagnosticCallback | None) -> None`
-- `clear_faults() -> bool` — Attempt every group.
-- `resume() -> None` — Resume every group after validation.
-- `recover() -> None` — Recover groups with `INIT_CONFIG` diagnostic safety, then verify that faults cleared.
-- `raise_for_host_error() -> None` — Raise one aggregate `ControllerFaultError`.
-
-The class supports `with`; entering connects and exiting disconnects.
+- **Properties**: `groups`, `domains`, `connection_state`, `is_connected`, `status: dict[str, GroupStatus]`
+- **Lifecycle**: `connect()`, `disconnect()`, `close()`, `configure(configurations)`, `set_modes(modes)`, `switch_to(state)`, `request_state(state)`, `sync() -> dict[ExecutionDomain, FeatureResult]`, `reset_telemetry_timestamp()`, `enable()`, `disable()`, `zero_position()`
+- **Commands & parameters**: `set_commands(commands)`, `read_parameters(parameters)`, `set_parameters(parameters, *, unify=False)`, `set_torque_gain_presets(presets, *, unify=False)`, `set_velocity_gain_presets(presets, *, unify=False)`, `save_parameters()`
+- **Callbacks, safety & recovery**: `set_control_callback(cb | None)`, `set_diagnostic_callback(cb | None)`, `set_error_action(action)`, `set_diagnostic_action(flag, action)`, `clear_faults() -> bool`, `resume()`, `recover()`, `raise_for_host_error()`
 
 ## Records
 
 ### `FeatureResult`
 
-```python
-FeatureResult(
-    status: FeatureStatus,
-    message: str = "",
-    acknowledged: bool = False,
-)
-```
-
-Properties:
-
-- `supported: bool` — `False` only for `UNSUPPORTED`.
-- `ok: bool` — `True` only for `OK`.
-- `unsupported: bool` — `True` only for `UNSUPPORTED`.
+`FeatureResult(status: FeatureStatus, message: str = "", acknowledged: bool = False)` — properties: `supported: bool`, `ok: bool`, `unsupported: bool`.
 
 ### `DeviceInfo`
 
-```python
-DeviceInfo(
-    model: str,
-    serial_number: str | None = None,
-    firmware_version: str | None = None,
-    model_version: str | None = None,
-    control_model_crc: int | None = None,
-)
-```
+`DeviceInfo(model, serial_number=None, firmware_version=None, model_version=None, control_model_crc=None, pcb_revision=None, mcu_uid=None)`
 
 ### `ControlConfiguration`
 
-```python
-ControlConfiguration(
-    mode: Mode,
-    telemetry_items: tuple[TelemetryItems, ...] = (),
-    telemetry_rate_hz: float = 0.0,
-)
-```
+`ControlConfiguration(mode: Mode, telemetry_items: tuple[TelemetryItems, ...] = (), telemetry_rate_hz: float = 0.0, control_rate_hz: float | None = None)`
 
-- `actual_telemetry_rate_hz: float` — Divider-derived rate based on a 20 kHz clock.
-- The rate must be `0` or `1..10_000` Hz.
-- At most 12 unique telemetry items are allowed.
+- `actual_telemetry_rate_hz: float` — 20 kHz divider-derived rate.
+- `control_rate_hz`: `None` (derive from telemetry rate / `500 ms` default), `0.0` (disable command-freshness watchdog), or `0.001..10_000.0` Hz (sizes timeout to `max(50, ceil(4000 / hz))` ms).
 
-### `ControllerErrorPolicy`
+### `ControllerErrorPolicy` { #controllererrorpolicy }
 
-```python
-ControllerErrorPolicy(
-    action: ControllerErrorAction = ControllerErrorAction.DEFAULT_SAFETY,
-    damping: float | None = None,
-    fallback: ControllerErrorAction = ControllerErrorAction.INIT_CONFIG,
-)
-```
+`ControllerErrorPolicy(action=ControllerErrorAction.DEFAULT_SAFETY, damping=None, fallback=ControllerErrorAction.INIT_CONFIG)`
 
-A selected `DAMPED_RELEASE` needs finite positive damping; otherwise safety uses the fallback action. `DO_NOTHING` keeps controller errors report-only, retains the previous command, and allows later callback cycles and direct `set_commands()` calls to continue.
+When `damping` is `None`, damped release defaults to **`10.0`**.
 
 ### `ControllerMetadata`
 
-```python
-ControllerMetadata(
-    callback_count: int,
-    elapsed_time_ms: int,
-    mode: Mode,
-    group_name: str,
-)
-```
-
-`elapsed_time_ms` is measured from the group connection time.
+`ControllerMetadata(callback_count: int, elapsed_time_ms: int, mode: Mode, group_name: str)`
 
 ### `ActuatorDiagnostic`
 
+`ActuatorDiagnostic(address, flags, severity=None, device_timestamp_ms=None, raw_bits=0, unknown_bits=())`
+
+- Properties: `bit_numbers: tuple[int, ...]`, `error_bit_numbers: tuple[int, ...]` (positions `16–31` are error-level).
+
+### `SafetyMemberAttempt` and `SafetyAttempt`
+
 ```python
-ActuatorDiagnostic(
+SafetyMemberAttempt(
+    name: str,
     address: int | None,
-    flags: Mapping[DiagnosticFlag, str],
-    severity: DiagnosticSeverity | None = None,
-    device_timestamp_ms: int | None = None,
-)
-```
-
-`flags` uses `DiagnosticFlag` keys. Raw integer keys are rejected.
-
-### `SafetyAttempt`
-
-```python
-SafetyAttempt(
     action: ControllerErrorAction,
     transmitted: bool,
     acknowledged: bool,
     guaranteed: bool,
     message: str = "",
 )
-```
 
-`guaranteed` is true only when the action was transmitted and acknowledged. Command-based hold, damping, and zero-command actions normally have no operation-specific acknowledgement.
-
-### `HostError`
-
-```python
-HostError(
-    code: HostErrorCode,
-    message: str,
-    actuator_addresses: tuple[int | None, ...],
-    safety_attempt: SafetyAttempt | None = None,
+SafetyAttempt(
+    action: ControllerErrorAction,
+    transmitted: bool,
+    acknowledged: bool,
+    guaranteed: bool,
+    message: str = "",
+    member_attempts: tuple[SafetyMemberAttempt, ...] = (),
 )
 ```
 
-### `ActuatorStatus`
+### `HostError` and `CanResetEvent`
 
-```python
-ActuatorStatus(
-    operating_state: State,
-    last_operating_state: State | None,
-    connection_state: ConnectionState,
-    health: HealthState,
-    recovery: RecoveryAction,
-    diagnostic: ActuatorDiagnostic | None = None,
-    host_error: HostError | None = None,
-    safety_attempt: SafetyAttempt | None = None,
-    inhibited_by: str | None = None,
-)
-```
+- `HostError(code: HostErrorCode, message: str, actuator_addresses: tuple[int | None, ...], safety_attempt: SafetyAttempt | None = None)`
+- `CanResetEvent(host_monotonic_s: float, device_timestamp_ms: int | None = None)`
 
-Properties:
+### `ActuatorStatus` and `GroupStatus`
 
-- `can_configure: bool` — Connected and in `INIT_CONFIG` or `CONFIG_AND_TELEM`.
-- `commands_effective: bool` — Output is enabled and the actuator is healthy and uninhibited.
-- `output_enabled: bool` — Connected and physically in `DRIVE_ACTIVE`, including a faulted active hold/damping state.
+- `ActuatorStatus(operating_state, last_operating_state, connection_state, health, recovery, diagnostic=None, host_error=None, safety_attempt=None, inhibited_by=None, can_reset_events=())` — properties: `can_configure`, `commands_effective`, `output_enabled`.
+- `GroupStatus(connection_state, controller_state, operating_state, actuator_statuses=..., stale_names=(), stale_addresses=(), wait_reason=None, last_host_error=None, dropped_batches=0, timestamp_skew_ms=0)`
 
-`RecoveryAction.RECOVER` means a retained fault needs to be cleared or verified. It does not always mean that the `recover()` method is the next call; `recover()` is specifically for `INIT_CONFIG` diagnostic safety.
+### `CanAdapterStatus` and `CanStatusPage0` / `1` / `2`
 
-### `GroupStatus`
-
-```python
-GroupStatus(
-    connection_state: ConnectionState,
-    controller_state: ControllerState,
-    operating_state: State,
-    actuator_statuses: Mapping[str, ActuatorStatus] = ...,
-    stale_names: tuple[str, ...] = (),
-    stale_addresses: tuple[int | None, ...] = (),
-    wait_reason: str | None = None,
-    last_host_error: HostError | None = None,
-    dropped_batches: int = 0,
-    timestamp_skew_ms: int = 0,
-)
-```
-
-`operating_state` is `UNKNOWN` when member states differ.
+- `CanAdapterStatus(load: CanStatusPage0, can_counters: CanStatusPage1, usb_counters: CanStatusPage2, generations_match: bool)`
+- `CanStatusPage` base fields: `version`, `page`, `sequence`, `snapshot_uptime_ms`, `host_received_monotonic_s`.
+- `CanStatusPage0`: `age_ms`, `flags`, `load_100ms_permille`, `load_1s_permille`, `scope`, `high_depth`, `low_depth`, `high_peak`, `low_peak`, `hardware_pending`, `high_oldest_ms`, `low_oldest_ms`, `tx_errors`, `rx_errors`, `health`, `nominal_bitrate`, `data_bitrate`; properties: `monitoring_enabled`, `short_valid`, `long_valid`, `short_incomplete`, `long_incomplete`, `saturated`, `stale`, `load_100ms_percent: float | None`, `load_1s_percent: float | None`, `host_age_ms: float`.
+- `CanStatusPage1`: `rx_frames`, `tx_frames`, `full_admission_attempts`, `low_evictions`, `software_rx_drops`, `rx_oversize_drops`, `fifo0_full`, `fifo0_lost`, `fifo1_full`, `fifo1_lost`, `recoveries`.
+- `CanStatusPage2`: `usb_rx_dropped_chunks`, `usb_tx_full_attempts`, `usb_tx_flushed_messages`, `host_not_ready_drops`, `serial_oversize_drops`.
 
 ## Enumerations
 
 ### `ConnectionState`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `DISCONNECTED` | `0` | No active backend connection. |
-| `CONNECTING` | `1` | Connection is in progress. |
-| `CONNECTED` | `2` | Connection is ready. |
-| `PARTIAL` | `3` | Only part of an aggregate is connected. |
-| `DISCONNECTING` | `4` | Shutdown is in progress. |
-| `FAULTED` | `5` | Connection failed or was lost. |
+`DISCONNECTED=0`, `CONNECTING=1`, `CONNECTED=2`, `PARTIAL=3`, `DISCONNECTING=4`, `FAULTED=5`
 
 ### `ControllerState`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `STOPPED` | `0` | Callback control is inactive. |
-| `ACTIVE` | `1` | Complete telemetry batches invoke the controller. |
-| `WAITING_FOR_TELEMETRY` | `2` | Control is paused pending explicit recovery or resume. |
-| `FAULTED` | `3` | A host/controller fault is latched. |
+`STOPPED=0`, `ACTIVE=1`, `WAITING_FOR_TELEMETRY=2`, `FAULTED=3`
 
 ### `State`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `UNKNOWN` | `0` | Disconnected or unobserved; not requestable. |
-| `INIT_CONFIG` | `1` | Drive output and runtime telemetry inactive; configuration allowed. |
-| `CONFIG_AND_TELEM` | `2` | Telemetry active; drive output inactive. |
-| `DRIVE_ACTIVE` | `3` | Commands can affect output. |
+`UNKNOWN=0`, `INIT_CONFIG=1`, `CONFIG_AND_TELEM=2`, `DRIVE_ACTIVE=3`
 
 ### `HealthState`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `HEALTHY` | `0` | No retained actuator or host fault. |
-| `HOST_FAULT` | `1` | SDK, controller, or transport fault retained. |
-| `ACTUATOR_FAULT` | `2` | Device error diagnostic retained. |
+`HEALTHY=0`, `HOST_FAULT=1`, `ACTUATOR_FAULT=2`
 
 ### `RecoveryAction`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `NONE` | `0` | No recovery action is required. |
-| `RESUME` | `1` | A healthy actuator is paused or inhibited; resume after validation. |
-| `RECOVER` | `2` | A retained fault must be cleared or verified. |
-| `RECONNECT` | `3` | Connection is absent or faulted. |
+`NONE=0`, `RESUME=1`, `RECOVER=2`, `RECONNECT=3`
 
 ### `Mode`
 
-| Constant | Value | Command unit |
-| --- | ---: | --- |
-| `TORQUE` | `5` | N·m |
-| `VELOCITY` | `6` | rad/s |
-| `POSITION` | `7` | rad |
-| `IMPEDANCE` | `8` | position command in rad |
+`TORQUE=5` (N·m), `VELOCITY=6` (rad/s), `POSITION=7` (rad), `IMPEDANCE=8` (rad)
 
-### Gain presets
+### `TorqueGainPreset` and `VelocityGainPreset`
 
-| Type | Constant | Value |
-| --- | --- | ---: |
-| `TorqueGainPreset` | `AGGRESSIVE` | `1` |
-| `TorqueGainPreset` | `BALANCED` | `2` |
-| `TorqueGainPreset` | `SOFT` | `3` |
-| `VelocityGainPreset` | `AGGRESSIVE` | `1` |
-| `VelocityGainPreset` | `BALANCED` | `2` |
-| `VelocityGainPreset` | `SOFT` | `3` |
+`AGGRESSIVE=1`, `BALANCED=2`, `SOFT=3`
 
 ### `FeatureStatus`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `OK` | `0` | Operation completed and was confirmed where applicable. |
-| `UNSUPPORTED` | `1` | Backend does not provide the feature. |
-| `FAILED` | `2` | Operation failed. |
-| `UNCONFIRMED` | `3` | Transmission occurred without dedicated confirmation. |
+`OK=0`, `UNSUPPORTED=1`, `FAILED=2`, `UNCONFIRMED=3`
 
 ### `ControllerErrorAction`
 
-| Constant | Value | Behavior |
-| --- | ---: | --- |
-| `DRIVE_INACTIVE` | `0` | Request `CONFIG_AND_TELEM`. |
-| `HOLD_POSITION` | `1` | Send the latest known position in position or impedance mode. |
-| `DAMPED_RELEASE` | `2` | Use zero stiffness and positive damping in impedance mode; velocity mode sends zero velocity. |
-| `DEFAULT_SAFETY` | `3` | Select hold, damped release, or zero velocity from mode and damping. Torque mode quick-switches to velocity mode and commands zero velocity. |
-| `INIT_CONFIG` | `4` | Request `INIT_CONFIG`. |
-| `LIMIT_TORQUE` | `5` | Apply diagnostic torque derating. |
-| `DO_NOTHING` | `6` | Report the diagnostic/controller error without changing control, state, inhibition, or command availability. |
+`DRIVE_INACTIVE=0`, `HOLD_POSITION=1`, `DAMPED_RELEASE=2`, `DEFAULT_SAFETY=3`, `INIT_CONFIG=4`, `LIMIT_TORQUE=5`, `DO_NOTHING=6`
 
 ### `DiagnosticFlag`
 
-Named firmware diagnostics. Values are firmware bit positions, but applications use the enum names rather than raw integers.
-
-| Constant | Value | Severity class |
+| Constant | Bit | Class |
 | --- | ---: | --- |
 | `OVERTEMPERATURE` | `0` | warning |
 | `POSITION_REFERENCE_MAXIMUM` | `2` | warning |
@@ -660,178 +355,81 @@ Named firmware diagnostics. Values are firmware bit positions, but applications 
 | `POSITION_TELEMETRY_MINIMUM` | `9` | warning |
 | `CONTROL_OVERRUN` | `12` | warning |
 | `COMMUNICATION_OVERRUN` | `13` | warning |
+| `CAN_RESET` | `14` | warning |
+| `COMMAND_TIMEOUT` | `15` | warning |
 | `CURRENT_MAXIMUM` | `16` | error |
 | `INVALID_LIMITS` | `17` | error |
+| `CRITICAL_LATCHED` | `18` | error |
 | `BUS_VOLTAGE_CRITICAL_RANGE` | `29` | error |
 | `INTERNAL_ENCODER_ERROR` | `30` | error |
 | `EXTERNAL_ENCODER_ERROR` | `31` | error |
 
 ### `DiagnosticSeverity`
 
-| Constant | Value |
-| --- | ---: |
-| `INFO` | `0` |
-| `WARNING` | `1` |
-| `ERROR` | `2` |
+`INFO=0`, `WARNING=1`, `ERROR=2`
 
 ### `HostErrorCode`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `CONTROLLER_EXCEPTION` | `1` | Controller callback raised. |
-| `INVALID_CONTROLLER_OUTPUT` | `2` | Controller returned an invalid command batch. |
-| `CONNECTION_LOST` | `3` | Transport connection was lost. |
-| `SAFETY_ACTION_FAILED` | `4` | Selected host safety action failed or could not be confirmed. |
-| `STALE_TELEMETRY` | `5` | Required callback telemetry became stale. |
-| `COMMAND_TRANSMISSION_FAILED` | `6` | A callback command write failed. |
-| `CONTROLLER_TIMEOUT` | `7` | Controller callback exceeded its deadline. |
+`CONTROLLER_EXCEPTION=1`, `INVALID_CONTROLLER_OUTPUT=2`, `CONNECTION_LOST=3`, `SAFETY_ACTION_FAILED=4`, `STALE_TELEMETRY=5`, `COMMAND_TRANSMISSION_FAILED=6`, `CONTROLLER_TIMEOUT=7`
 
-### `Parameters`
+### `Parameters` { #parameters }
 
-Parameter reads are backend-specific. Writes are allowed only while drive output is inactive.
-
-These values are directly writable with `set_parameters()`:
-
-- impedance gains: `IMPEDANCE_DAMPING`, `IMPEDANCE_STIFFNESS`;
-- torque, position, velocity, profile-velocity, and profile-acceleration limits;
-- loop gains: `VELOCITY_KP`, `VELOCITY_KI`, `POSITION_KP`, `FEEDFORWARD_GAIN`;
-- `DIRECTION_INVERTED`, `VELOCITY_FILTER_CUTOFF`, `CURRENT_FILTER_CUTOFF`, and `CAN_BRS_ENABLED`.
-
-The following values require dedicated methods instead:
-
-- `MODE` → `set_mode()`;
-- `COMMAND` → command methods;
-- `TORQUE_GAIN_PRESET` and `VELOCITY_GAIN_PRESET` → preset methods;
-- `PCP_ADDRESS` → `set_address()`;
-- `TELEMETRY_RATE_HZ` → `configure()`.
-
-These fields are read-only: `RATED_VELOCITY_RAD_S`, `MAXIMUM_TORQUE_NM`, `FIRMWARE_VERSION`, `SERIAL_NUMBER`, `DEVICE_MODEL`, and `CONTROL_MODEL_CRC`. A backend may reject an otherwise writable field that its device or model does not provide.
-
-For CAN BRS, prefer `PcpOverCan.set_can_brs_enabled()`. It coordinates all connected actuators, verifies the new setting, and rolls back a failed enable.
-
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `IMPEDANCE_DAMPING` | `1` | Impedance damping gain. |
-| `IMPEDANCE_STIFFNESS` | `2` | Impedance stiffness gain. |
-| `TORQUE_LIMIT` | `4` | Torque limit in N·m; `+inf` restores the unbounded software default. |
-| `POSITION_LIMIT_MAX` | `5` | Maximum position in rad; `+inf` is unbounded. |
-| `POSITION_LIMIT_MIN` | `6` | Minimum position in rad; `-inf` is unbounded. |
-| `VELOCITY_LIMIT_MAX` | `7` | Maximum velocity in rad/s; `+inf` is unbounded. |
-| `VELOCITY_LIMIT_MIN` | `8` | Minimum velocity in rad/s; `-inf` is unbounded. |
-| `POSITION_PROFILE_VELOCITY_MAX` | `9` | Positive position-profile velocity limit; `+inf` is unbounded. |
-| `POSITION_PROFILE_VELOCITY_MIN` | `10` | Negative position-profile velocity limit; `-inf` is unbounded. |
-| `VELOCITY_PROFILE_ACCELERATION_MAX` | `11` | Positive velocity-profile acceleration limit; `+inf` is unbounded. |
-| `VELOCITY_PROFILE_ACCELERATION_MIN` | `12` | Negative velocity-profile acceleration limit; `-inf` is unbounded. |
-| `VELOCITY_KP` | `13` | Velocity-loop proportional gain. |
-| `VELOCITY_KI` | `14` | Velocity-loop integral gain. |
-| `POSITION_KP` | `15` | Position-loop proportional gain. |
-| `MODE` | `48` | Current mode. |
-| `COMMAND` | `49` | Current primary command. |
-| `TORQUE_GAIN_PRESET` | `64` | Current torque gain preset. |
-| `VELOCITY_GAIN_PRESET` | `65` | Current velocity gain preset. |
-| `RATED_VELOCITY_RAD_S` | `66` | Rated velocity. |
-| `MAXIMUM_TORQUE_NM` | `67` | Maximum actuator torque. |
-| `DIRECTION_INVERTED` | `68` | Direction inversion flag. |
-| `FEEDFORWARD_GAIN` | `69` | Controller feedforward gain. |
-| `VELOCITY_FILTER_CUTOFF` | `70` | Velocity filter cutoff. |
-| `CURRENT_FILTER_CUTOFF` | `71` | Current filter cutoff. |
-| `FIRMWARE_VERSION` | `128` | Encoded physical firmware version. |
-| `PCP_ADDRESS` | `129` | PCP address. |
-| `SERIAL_NUMBER` | `130` | Device serial number. |
-| `DEVICE_MODEL` | `131` | Encoded device model. |
-| `CONTROL_MODEL_CRC` | `132` | Control-model compatibility identifier. |
-| `CAN_BRS_ENABLED` | `133` | CAN bit-rate switching flag. |
-| `TELEMETRY_RATE_HZ` | `134` | Effective periodic telemetry rate. |
+| Constant | ID | Writable in `DRIVE_ACTIVE`? | Meaning |
+| --- | ---: | --- | --- |
+| `IMPEDANCE_DAMPING` | `1` | No | Impedance damping gain |
+| `IMPEDANCE_STIFFNESS` | `2` | No | Impedance stiffness gain |
+| `TORQUE_LIMIT` | `4` | **Yes** | Torque limit in N·m (`+inf` = unbounded) |
+| `POSITION_LIMIT_MAX` | `5` | **Yes** | Max position in rad |
+| `POSITION_LIMIT_MIN` | `6` | **Yes** | Min position in rad |
+| `VELOCITY_LIMIT_MAX` | `7` | **Yes** | Max velocity in rad/s |
+| `VELOCITY_LIMIT_MIN` | `8` | **Yes** | Min velocity in rad/s |
+| `POSITION_PROFILE_VELOCITY_MAX` | `9` | **Yes** | Positive position-profile velocity limit |
+| `POSITION_PROFILE_VELOCITY_MIN` | `10` | **Yes** | Negative position-profile velocity limit |
+| `VELOCITY_PROFILE_ACCELERATION_MAX` | `11` | **Yes** | Positive velocity-profile acceleration limit |
+| `VELOCITY_PROFILE_ACCELERATION_MIN` | `12` | **Yes** | Negative velocity-profile acceleration limit |
+| `VELOCITY_KP` | `13` | No | Velocity-loop proportional gain |
+| `VELOCITY_KI` | `14` | No | Velocity-loop integral gain |
+| `POSITION_KP` | `15` | No | Position-loop proportional gain |
+| `MODE` | `48` | Use `set_mode()` | Current control mode |
+| `COMMAND` | `49` | Use `set_command()` | Current primary command |
+| `TORQUE_GAIN_PRESET` | `64` | Use preset method | Torque gain preset |
+| `VELOCITY_GAIN_PRESET` | `65` | Use preset method | Velocity gain preset |
+| `RATED_VELOCITY_RAD_S` | `66` | Read-only | Rated velocity |
+| `MAXIMUM_TORQUE_NM` | `67` | Read-only | Maximum actuator torque |
+| `DIRECTION_INVERTED` | `68` | No | Direction inversion flag |
+| `FEEDFORWARD_GAIN` | `69` | No | Feedforward gain |
+| `VELOCITY_FILTER_CUTOFF` | `70` | No | Velocity filter cutoff |
+| `CURRENT_FILTER_CUTOFF` | `71` | No | Current filter cutoff |
+| `FIRMWARE_VERSION` | `128` | Read-only | Encoded firmware version |
+| `PCP_ADDRESS` | `129` | Use `set_address()` | PCP address |
+| `SERIAL_NUMBER` | `130` | Read-only | Serial number |
+| `DEVICE_MODEL` | `131` | Read-only | Encoded device model |
+| `CONTROL_MODEL_CRC` | `132` | Read-only | Control-model CRC |
+| `CAN_BRS_ENABLED` | `133` | Prefer `set_can_brs_enabled()` | CAN BRS flag |
+| `TELEMETRY_RATE_HZ` | `134` | Use `configure()` | Effective periodic telemetry rate |
+| `COMMAND_TIMEOUT_S` | `135` | No | Firmware command freshness timeout (s) |
+| `CRITICAL_ERROR_FALLBACK` | `136` | No | Firmware critical error fallback selection |
 
 ### `TelemetryItems`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `INTERNAL_ENCODER_POSITION` | `65` | Internal encoder position. |
-| `INTERNAL_ENCODER_RAW` | `66` | Raw internal encoder count. |
-| `EXTERNAL_ENCODER_POSITION` | `67` | External encoder position. |
-| `EXTERNAL_ENCODER_RAW` | `68` | Raw external encoder count. |
-| `VELOCITY` | `69` | Measured angular velocity. |
-| `PHASE_A_CURRENT` | `70` | Phase-A current. |
-| `PHASE_B_CURRENT` | `71` | Phase-B current. |
-| `PHASE_C_CURRENT` | `72` | Phase-C current. |
-| `TORQUE_SENSOR_MEASUREMENT` | `73` | Calibrated torque-sensor measurement. |
-| `TORQUE_SENSOR_RAW` | `74` | Raw torque-sensor value. |
-| `POSITION_COMMANDED` | `75` | Position reference reported by control. |
-| `POSITION` | `76` | Measured output position. |
-| `VELOCITY_COMMANDED` | `77` | Velocity reference reported by control. |
-| `D_AXIS_CURRENT_COMMANDED` | `79` | Commanded d-axis current. |
-| `D_AXIS_CURRENT_ACTUAL` | `80` | Measured d-axis current. |
-| `Q_AXIS_CURRENT_COMMANDED` | `81` | Commanded q-axis current. |
-| `Q_AXIS_CURRENT_ACTUAL` | `82` | Measured q-axis current. |
-| `D_AXIS_VOLTAGE_COMMANDED` | `83` | Commanded d-axis voltage. |
-| `Q_AXIS_VOLTAGE_COMMANDED` | `84` | Commanded q-axis voltage. |
-| `TORQUE_COMMANDED` | `85` | Torque reference reported by control. |
-| `TORQUE_ESTIMATE` | `86` | Estimated actuator torque. |
-| `PHASE_A_VOLTAGE_COMMANDED` | `87` | Commanded phase-A voltage. |
-| `PHASE_B_VOLTAGE_COMMANDED` | `88` | Commanded phase-B voltage. |
-| `PHASE_C_VOLTAGE_COMMANDED` | `89` | Commanded phase-C voltage. |
-| `BUS_POWER` | `90` | DC bus power. |
-| `BUS_CURRENT` | `91` | DC bus current. |
-| `THREE_PHASE_ELECTRICAL_POWER` | `92` | Three-phase electrical power. |
-| `MECHANICAL_POWER` | `93` | Mechanical output power. |
-| `INVERTER_EFFICIENCY` | `94` | Inverter efficiency. |
-| `MOTOR_EFFICIENCY` | `95` | Motor efficiency. |
-| `INTERNAL_ENCODER_ERROR_COUNT` | `96` | Internal encoder error counter. |
-| `EXTERNAL_ENCODER_ERROR_COUNT` | `97` | External encoder error counter. |
-| `CONTROL_OVERRUN_COUNT` | `98` | Control-loop overrun counter. |
-| `DIAGNOSTIC_FLAGS` | `99` | Firmware diagnostic bitfield. |
-| `TIMESTAMP_MS` | `103` | Device telemetry timestamp in ms. |
-| `PERIODIC_MESSAGE_COUNT` | `104` | Periodic telemetry message counter. |
-| `BUS_VOLTAGE` | `112` | DC bus voltage. |
-| `PCB_TEMPERATURE` | `113` | PCB temperature. |
-| `MOTOR_TEMPERATURE` | `114` | Motor temperature. |
-| `INTERNAL_POSITION_ACTUAL` | `115` | Internal control position. |
+Canonical signals only (duplicate `*_ACTUAL` aliases removed in `3.1.0`):
+
+`INTERNAL_ENCODER_POSITION=65`, `INTERNAL_ENCODER_RAW=66`, `EXTERNAL_ENCODER_POSITION=67`, `EXTERNAL_ENCODER_RAW=68`, `VELOCITY=69`, `PHASE_A_CURRENT=70`, `PHASE_B_CURRENT=71`, `PHASE_C_CURRENT=72`, `TORQUE_SENSOR_MEASUREMENT=73`, `TORQUE_SENSOR_RAW=74`, `POSITION_COMMANDED=75`, `POSITION=76`, `VELOCITY_COMMANDED=77`, `D_AXIS_CURRENT_COMMANDED=79`, `D_AXIS_CURRENT_ACTUAL=80`, `Q_AXIS_CURRENT_COMMANDED=81`, `Q_AXIS_CURRENT_ACTUAL=82`, `D_AXIS_VOLTAGE_COMMANDED=83`, `Q_AXIS_VOLTAGE_COMMANDED=84`, `TORQUE_COMMANDED=85`, `TORQUE_ESTIMATE=86`, `PHASE_A_VOLTAGE_COMMANDED=87`, `PHASE_B_VOLTAGE_COMMANDED=88`, `PHASE_C_VOLTAGE_COMMANDED=89`, `BUS_POWER=90`, `BUS_CURRENT=91`, `THREE_PHASE_ELECTRICAL_POWER=92`, `MECHANICAL_POWER=93`, `INVERTER_EFFICIENCY=94`, `MOTOR_EFFICIENCY=95`, `INTERNAL_ENCODER_ERROR_COUNT=96`, `EXTERNAL_ENCODER_ERROR_COUNT=97`, `CONTROL_OVERRUN_COUNT=98`, `DIAGNOSTIC_FLAGS=99`, `TIMESTAMP_MS=103`, `PERIODIC_MESSAGE_COUNT=104`, `BUS_VOLTAGE=112`, `PCB_TEMPERATURE=113`, `MOTOR_TEMPERATURE=114`, `INTERNAL_POSITION_ACTUAL=115`.
 
 ### `ControlParams`
 
-Every selected command mapping requires `COMMAND`. Other fields are valid only in the modes listed below.
-
-| Constant | Value | Allowed modes |
-| --- | ---: | --- |
-| `COMMAND` | `4` | all modes |
-| `D_AXIS_CURRENT_KP` | `193` | `TORQUE` |
-| `D_AXIS_CURRENT_KI` | `195` | `TORQUE` |
-| `Q_AXIS_CURRENT_KP` | `194` | `TORQUE` |
-| `Q_AXIS_CURRENT_KI` | `196` | `TORQUE` |
-| `FEEDFORWARD_GAIN` | `197` | `VELOCITY`, `POSITION`, `IMPEDANCE` |
-| `VELOCITY_KI` | `198` | `VELOCITY`, `POSITION` |
-| `VELOCITY_KP` | `199` | `VELOCITY`, `POSITION` |
-| `TORQUE_FEEDFORWARD` | `200` | `VELOCITY`, `POSITION`, `IMPEDANCE` |
-| `POSITION_KP` | `201` | `POSITION` |
-| `IMPEDANCE_STIFFNESS` | `202` | `IMPEDANCE` |
-| `IMPEDANCE_DAMPING` | `203` | `IMPEDANCE` |
-| `IMPEDANCE_INERTIA` | `204` | `IMPEDANCE` |
-| `IMPEDANCE_VELOCITY_COMMANDED` | `205` | `IMPEDANCE` |
-| `IMPEDANCE_ACCELERATION_COMMANDED` | `206` | `IMPEDANCE` |
-
-Virtual models expose shared d/q current gains. Supplying different finite d-axis and q-axis values in one command raises `ValueError`.
+`COMMAND=4` (all modes), `D_AXIS_CURRENT_KP=193` / `D_AXIS_CURRENT_KI=195` / `Q_AXIS_CURRENT_KP=194` / `Q_AXIS_CURRENT_KI=196` (`TORQUE`), `FEEDFORWARD_GAIN=197` (`VELOCITY`, `POSITION`, `IMPEDANCE`), `VELOCITY_KI=198` / `VELOCITY_KP=199` (`VELOCITY`, `POSITION`), `TORQUE_FEEDFORWARD=200` (`VELOCITY`, `POSITION`, `IMPEDANCE`), `POSITION_KP=201` (`POSITION`), `IMPEDANCE_STIFFNESS=202` / `IMPEDANCE_DAMPING=203` / `IMPEDANCE_INERTIA=204` / `IMPEDANCE_VELOCITY_COMMANDED=205` / `IMPEDANCE_ACCELERATION_COMMANDED=206` (`IMPEDANCE`).
 
 ### `Capability`
 
-| Constant | Value | Meaning |
-| --- | ---: | --- |
-| `NONE` | `0` | No optional capabilities. |
-| `IDENTIFY` | `1 << 0` | Physical identify action. |
-| `PERSIST_PARAMETERS` | `1 << 1` | Parameter persistence. |
-| `BOOTLOADER` | `1 << 2` | Bootloader entry. |
-| `EXPLICIT_STEP` | `1 << 3` | Explicit simulation stepping. |
-| `EXTERNAL_LOAD` | `1 << 4` | External load input. |
-| `DISCOVERY` | `1 << 5` | Backend discovery. |
-| `ADDRESS_CHANGE` | `1 << 9` | CAN address change. |
-| `CAN_BRS` | `1 << 10` | CAN bit-rate switching. |
+`NONE=0`, `IDENTIFY=1<<0`, `PERSIST_PARAMETERS=1<<1`, `BOOTLOADER=1<<2`, `EXPLICIT_STEP=1<<3`, `EXTERNAL_LOAD=1<<4`, `DISCOVERY=1<<5`, `COMMAND_TIMEOUT=1<<6`, `CRITICAL_ERROR_FALLBACK=1<<7`, `CLEAR_ERRORS=1<<8`, `ADDRESS_CHANGE=1<<9`, `CAN_BRS=1<<10`.
 
 ## Exceptions
 
-- `SdkError` — Base class for SDK runtime errors.
-- `ConnectionFailedError` — A connect, disconnect, aggregate transition, rollback, or safe shutdown did not complete fully.
-- `InvalidLifecycleError` — Operation is invalid in the current lifecycle state.
-- `ResourceBusyError` — Shared resource or callback is currently in use.
-- `ControllerFaultError` — A retained controller or host fault blocks the requested operation.
-- `CommandTransmissionError(message: str, successful_members: tuple[str, ...] = ())` — A sequential direct command batch failed. `successful_members` lists completed writes.
-- `UnsupportedOperationError` — Backend or model does not support the operation.
+- `SdkError` — base class for SDK runtime errors.
+- `ConnectionFailedError` — connect, disconnect, rollback, or safe shutdown failure.
+- `InvalidLifecycleError` — operation disallowed in the current lifecycle state.
+- `ResourceBusyError` — shared domain or callback currently in use.
+- `ControllerFaultError` — retained controller/host fault blocks the operation.
+- `CommandTransmissionError(message, successful_members=())` — sequential batch write failed; `successful_members` reports completed members.
+- `UnsupportedOperationError` — backend or model does not support the operation.

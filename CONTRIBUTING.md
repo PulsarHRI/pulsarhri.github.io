@@ -44,7 +44,7 @@ The build must complete without warnings.
 
 ## Versioned preview
 
-Prepare both versions in the local `gh-pages` branch and start Mike:
+Prepare all versions (`2.0.4`, `3.0.0`, and `3.1.0`) in the local `gh-pages` branch and start Mike:
 
 ```bash
 pixi run serve-versions
@@ -57,9 +57,9 @@ python tools/prepare_versioned_docs.py
 mike serve
 ```
 
-Open the URL printed by Mike. The header then shows a selector for `2.0.4` and `3.0.0`.
+Open the URL printed by Mike. The header then shows a selector for `2.0.4`, `3.0.0`, and `3.1.0`.
 
-The preparation script rebuilds the current working tree as `3.0.0` and bootstraps `2.0.4` from its preserved Git commit when needed. It does not push. Normal contributors should not run `mike deploy --push`; GitHub Actions handles publication.
+The preparation script rebuilds the current working tree as `3.1.0` and builds preserved `3.0.0` and `2.0.4` snapshots from their pinned Git commits with updated example repository links. It does not push unless `--push` is passed. Normal contributors should not push `gh-pages` directly; GitHub Actions handles publication.
 
 ## SDK reference updates
 

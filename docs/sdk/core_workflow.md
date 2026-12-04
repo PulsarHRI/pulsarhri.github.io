@@ -1,170 +1,194 @@
-Pulsar Python SDK
+Pulsar SDK
 { .pulsar-home-eyebrow }
 
 # Core concepts and workflow
 
-Pulsar Python SDK uses four layers: an execution **domain** owns communication or simulation time, an **actuator** represents one physical or virtual device, a **group** coordinates actuators that run together, and a **platform** coordinates groups across a complete robot.
+Both **Pulsar Python SDK (`3.1.0`)** and **Pulsar Rust SDK (`1.1.0`)** use the same four layers: an execution **domain** owns communication or simulation time, an **actuator** represents one physical or virtual device, a **group** coordinates actuators that run together, and a **platform** coordinates groups across a complete robot.
 
-You only need the layers that match the application. A single actuator can be used directly; groups and platforms become useful as the system grows.
+You only need the layers that match the application. A single actuator can be used directly; groups and platforms scale naturally as the system grows.
 
 ## Object model
 
-![Pulsar Python SDK class model](assets/diagrams/class-model.png)
+![Pulsar SDK class model](assets/diagrams/class-model.png)
 
 | Concept | Responsibility | Important boundary |
 | --- | --- | --- |
 | `ExecutionDomain` | Owns one transport or simulation clock, its callback worker, telemetry watchdog, and connected actuator leases. | One direct USB link, one USB-to-CAN adapter, or one virtual simulation clock. |
 | `Actuator` | Represents one physical or virtual actuator and exposes lifecycle, commands, telemetry, parameters, and status. | Belongs to exactly one domain and at most one active group. |
-| `ActuatorGroup` | Gives stable names to actuators controlled in one mode and one domain. It coordinates lifecycle, complete telemetry batches, callbacks, and group safety. | Every member must share the same domain and control mode. |
-| `Platform` | Coordinates named groups as one application-level robot. It can connect, configure, enable, disable, and recover them together. | May span domains, but does not merge their telemetry or synchronize their clocks. |
+| `ActuatorGroup` | Gives stable names to actuators controlled in one mode and one domain. Coordinates lifecycle, complete telemetry batches, callbacks, and group safety. | Every member must share the same domain and control mode. |
+| `Platform` | Coordinates named groups as one application-level robot. Connects, configures, enables, disables, and recovers groups together. | May span domains, but does not merge their telemetry or synchronize their clocks. |
 
 ### Execution domains are resource boundaries
-
-Choose a domain from the connection being controlled:
 
 | Domain | Owns |
 | --- | --- |
 | `PcpOverUsb` | one direct-USB actuator at address `0` |
 | `PcpOverCan` | one USB-to-CAN adapter and the actuator addresses on its bus |
-| `VirtualWorld` | one deterministic simulation clock and its virtual actuators |
+| `VirtualWorld` | one deterministic 20 kHz simulation clock and its virtual actuators |
 
-A connected actuator holds a lease on its domain. Calling `domain.disconnect()` while an actuator still uses it raises `ResourceBusyError`; disconnect or close the actuator or group first.
-
-Domains are also callback and timing boundaries. One worker handles callbacks for each domain, and each `VirtualWorld` advances on its own simulation clock.
+A connected actuator holds a lease on its domain. Disconnecting a domain while an actuator still uses it fails with `ResourceBusyError`; disconnect or close actuators/groups first.
 
 ### Physical and virtual actuators
 
-`PulsarActuatorReal` and `PulsarActuatorVirtual` share the same lifecycle, modes, commands, grouping, callbacks, parameters, and status model.
+`PulsarActuatorReal` and `PulsarActuatorVirtual` expose the **same** lifecycle, modes, commands, grouping, callbacks, parameters, and status model. Switching a controller between simulation and physical hardware only changes domain and actuator construction.
 
 | Physical actuator | Virtual actuator |
 | --- | --- |
 | Communicates through `PcpOverUsb` or `PcpOverCan`. | Runs an AUGUR Digital Twin model inside `VirtualWorld`. |
-| State changes complete after the requested state is reported by the device. | State and telemetry advance deterministically when the world steps. |
-| Uses address `0` on direct USB or a unique CAN address. | Uses a unique address within its virtual world. |
-| Communication loss means the physical state is unknown. | Simulation time and model state remain owned by the application. |
+| State changes complete after the requested state is observed on hardware. | State and telemetry advance deterministically when `VirtualWorld` steps. |
+| Uses address `0` on USB or a unique CAN address (`16..16382`). | Uses a unique address (`0..16382`) within its `VirtualWorld`. |
+| Firmware `>= 2.2.5` enforces active safety actions and command freshness watchdogs on-device. | Simulation time and external shaft loads are owned by the application. |
 
-Backend-specific operations are reported through `Capability` and `FeatureResult`; applications can check support without changing the common workflow.
+Backend-specific operations are exposed through `Capability` and `FeatureResult` so applications can inspect support cleanly.
 
 ### Groups and platforms
 
-Use an `ActuatorGroup` when actuators share a domain and should be configured, enabled, commanded, and protected together. Member names and mappings are read-only for the life of the group. Closing a group detaches its actuators so they can be placed in another group.
+Use `ActuatorGroup` for actuators sharing one domain and mode, and `Platform` to coordinate multiple groups across CAN buses or across mixed real and virtual domains:
 
-Use a `Platform` when an application has several groups, including groups on different CAN adapters or a mixture of physical and virtual domains. A platform coordinates lifecycle and propagates active safety, but each group still receives telemetry and runs callbacks independently.
+=== "Python"
 
-```python
-from pulsar_sdk import ActuatorGroup, PcpOverCan, Platform, PulsarActuatorReal
+    ```python
+    from pulsar_sdk import ActuatorGroup, PcpOverCan, Platform, PulsarActuatorReal
 
-right_can = PcpOverCan("<right-adapter-port>")
-left_can = PcpOverCan("<left-adapter-port>")
+    right_can = PcpOverCan("<right-adapter-port>")
+    left_can = PcpOverCan("<left-adapter-port>")
 
-right_arm = ActuatorGroup(
-    "right_arm",
-    {
-        "shoulder": PulsarActuatorReal(right_can, address=23),
-        "elbow": PulsarActuatorReal(right_can, address=24),
-    },
-)
-left_arm = ActuatorGroup(
-    "left_arm",
-    {
-        "shoulder": PulsarActuatorReal(left_can, address=23),
-        "elbow": PulsarActuatorReal(left_can, address=24),
-    },
-)
+    right_arm = ActuatorGroup(
+        "right_arm",
+        {
+            "shoulder": PulsarActuatorReal(right_can, address=23),
+            "elbow": PulsarActuatorReal(right_can, address=24),
+        },
+    )
+    left_arm = ActuatorGroup(
+        "left_arm",
+        {
+            "shoulder": PulsarActuatorReal(left_can, address=23),
+            "elbow": PulsarActuatorReal(left_can, address=24),
+        },
+    )
 
-robot = Platform({"right_arm": right_arm, "left_arm": left_arm})
-```
+    robot = Platform({"right_arm": right_arm, "left_arm": left_arm})
+    ```
 
-Replace the port placeholders with values returned by `PcpOverCan.list_ports()`. The repeated addresses are valid because each CAN adapter is a separate domain.
+=== "Rust"
 
-### Names, commands, telemetry, and units
+    ```rust
+    use pulsar_rs_sdk::{ActuatorGroup, PcpOverCan, Platform, PulsarActuatorReal};
 
-SDK types use `PascalCase`; methods, arguments, and fields use `snake_case`. A value sent to an actuator is a **command**, while a value reported by an actuator or model is **telemetry**.
+    let right_can = PcpOverCan::with_port("<right-adapter-port>")?;
+    let left_can = PcpOverCan::with_port("<left-adapter-port>")?;
 
-Physical quantities use SI units unless a name states otherwise, such as `_ms` for milliseconds or `_hz` for hertz. The primary command unit depends on the configured control mode.
+    let right_arm = ActuatorGroup::new(
+        "right_arm",
+        [
+            ("shoulder".into(), PulsarActuatorReal::on_can(&right_can, 23)?.actuator().clone()),
+            ("elbow".into(), PulsarActuatorReal::on_can(&right_can, 24)?.actuator().clone()),
+        ],
+    )?;
+    let left_arm = ActuatorGroup::new(
+        "left_arm",
+        [
+            ("shoulder".into(), PulsarActuatorReal::on_can(&left_can, 23)?.actuator().clone()),
+            ("elbow".into(), PulsarActuatorReal::on_can(&left_can, 24)?.actuator().clone()),
+        ],
+    )?;
+
+    let robot = Platform::new([
+        ("right_arm".into(), right_arm),
+        ("left_arm".into(), left_arm),
+    ])?;
+    ```
+
+Repeated actuator addresses (`23`, `24`) are valid because each CAN adapter is an independent domain.
 
 ## Core workflow
 
-Constructors validate names, addresses, and membership, but perform no I/O. Connection and model loading happen when `connect()` is called or a context manager is entered.
+Constructors validate names, addresses, and membership without performing I/O. Connection and digital-twin model loading happen when `connect()` is called (or a Python `with` context manager is entered).
 
-![Pulsar Python SDK runtime ownership model](assets/diagrams/runtime.png)
+![Pulsar SDK runtime ownership model](assets/diagrams/runtime.png)
 
 ### Recommended order
 
 1. Construct domains, actuators, groups, and optionally a platform.
-2. Connect or enter the object's context manager.
-3. Configure the control mode and periodic telemetry.
-4. Optionally zero position.
-5. Register telemetry, control, or diagnostic callbacks.
-6. Enable drive output.
-7. Send commands or run the application controller.
-8. Disable before changing mode, changing writable parameters, or shutting down.
-9. Disconnect or exit the context manager.
-
-### One physical actuator
-
-```python
-from pulsar_sdk import ControlConfiguration, Mode, PcpOverUsb, PulsarActuatorReal
-
-actuator = PulsarActuatorReal(PcpOverUsb(), address=0)
-
-with actuator:
-    actuator.configure(ControlConfiguration(Mode.VELOCITY))
-    actuator.enable()
-    actuator.set_command(0.5)  # rad/s
-    actuator.disable()
-```
-
-Entering the context manager connects the actuator and acquires its domain. Exiting attempts a safe disconnect and releases the domain lease.
+2. Optionally set safety error actions (`set_error_action` / `set_diagnostic_action`).
+3. Connect (or enter a Python `with` block).
+4. Configure control mode, periodic telemetry, and `control_rate_hz`.
+5. Optionally zero position (`zero_position`) and write parameters.
+6. Register telemetry, control, or diagnostic callbacks.
+7. Enable drive output (`enable`).
+8. Stream commands or let the control callback run.
+9. Disable (`disable`) before changing mode, writing non-limit parameters, or shutting down.
+10. Disconnect (`disconnect`) or exit the context manager.
 
 ### Configuration
 
-```python
-from pulsar_sdk import ControlConfiguration, Mode, TelemetryItems
+=== "Python"
 
-configuration = ControlConfiguration(
-    mode=Mode.POSITION,
-    telemetry_items=(
-        TelemetryItems.POSITION,
-        TelemetryItems.VELOCITY,
-        TelemetryItems.TIMESTAMP_MS,
-    ),
-    telemetry_rate_hz=500,
-)
-```
+    ```python
+    from pulsar_sdk import ControlConfiguration, Mode, TelemetryItems
 
-A configuration accepts at most 12 unique telemetry items. The periodic rate is `0` to disable periodic telemetry or `1..10_000` Hz. Configuration does not enable drive output.
+    configuration = ControlConfiguration(
+        mode=Mode.POSITION,
+        telemetry_items=(
+            TelemetryItems.POSITION,
+            TelemetryItems.VELOCITY,
+            TelemetryItems.TIMESTAMP_MS,
+        ),
+        telemetry_rate_hz=500,
+        control_rate_hz=500,  # sizes firmware command timeout automatically
+    )
+    ```
+
+=== "Rust"
+
+    ```rust
+    use pulsar_rs_sdk::{ControlConfiguration, Mode, TelemetryItem};
+
+    let configuration = ControlConfiguration::new(
+        Mode::Position,
+        [
+            TelemetryItem::Position,
+            TelemetryItem::Velocity,
+            TelemetryItem::TimestampMs,
+        ],
+        500.0,
+    )?
+    .with_control_rate_hz(500.0)?; // sizes firmware command timeout automatically
+    ```
+
+- At most **12 unique telemetry items** may be configured.
+- `telemetry_rate_hz` is `0` (disabled) or `1..10_000` Hz.
+- `control_rate_hz` sizes the firmware command freshness watchdog to `ceil(4000 / hz)` ms (minimum `50 ms`), or pass `0.0` to disable command-timeout latching for non-streaming/one-shot use.
+- Configuration never enables drive output.
 
 ### Commands and units
 
-| Mode | Primary command |
+| Mode | Primary command unit |
 | --- | --- |
-| `Mode.TORQUE` | torque in N·m |
-| `Mode.VELOCITY` | angular velocity in rad/s |
-| `Mode.POSITION` | position in rad |
-| `Mode.IMPEDANCE` | position in rad, with optional impedance fields |
+| `TORQUE` / `Mode::Torque` | N·m |
+| `VELOCITY` / `Mode::Velocity` | rad/s |
+| `POSITION` / `Mode::Position` | rad |
+| `IMPEDANCE` / `Mode::Impedance` | rad (with optional impedance fields) |
 
-Commands must be finite and are effective only in `DRIVE_ACTIVE`. See [Commands and parameters](commands_parameters.md) for command mappings, batches, and stored parameters.
+All physical values use SI units unless a suffix states otherwise (`_ms`, `_hz`).
 
 ### Lifecycle ownership
 
-When an actuator belongs to a group, lifecycle operations such as `configure()`, `enable()`, `disable()`, `clear_faults()`, `recover()`, and `resume()` route through the group. This prevents one member from silently changing shared group state.
+When an actuator belongs to an `ActuatorGroup`, lifecycle calls (`configure`, `enable`, `disable`, `clear_faults`, `resume`, `recover`) route through the group so one member cannot silently desynchronize shared group state.
 
-A platform applies lifecycle operations to its groups in order and attempts safety-critical cleanup across all affected groups before reporting an aggregate failure. These operations are coordinated, not transactional: a transport failure can occur after an earlier actuator or group was updated.
+## Shutdown and drop behavior
 
-## Shutdown and unknown state
-
-`disable()` enters `CONFIG_AND_TELEM`: drive output is inactive while runtime telemetry remains available. Explicit physical disconnect then attempts to reach and observe `INIT_CONFIG` before releasing the transport.
-
-Do not rely on Python object destruction for hardware safety. Use `disable()` and `disconnect()`, or the context-manager forms of actuators, groups, and platforms.
+- `disable()` quiesces active callbacks cleanly and moves to `CONFIG_AND_TELEM` (drive output off, runtime telemetry still available).
+- `disconnect()` moves cleanly to `INIT_CONFIG` before releasing the transport (while preserving an active latched firmware safety response if faulted).
+- **State-aware drop/exit (`3.1.0` / `1.1.0`)**: if a connected handle is dropped or a Python `with` block exits on an unhandled exception while in `DRIVE_ACTIVE`, the SDK applies the configured firmware safety action (preserving the safety latch). While in `CONFIG_AND_TELEM`, it returns cleanly to `INIT_CONFIG`. Always prefer explicit `disable()` + `disconnect()` for normal shutdown.
 
 !!! warning
-    If communication is lost, the physical actuator state is unknown. Software cannot confirm that unreachable hardware is safe.
+    If communication is lost, the physical actuator state is reported as `UNKNOWN`. Software cannot confirm unreachable hardware state; firmware `>= 2.2.5` provides on-device command-timeout fallback (`DampedRelease` by default) to protect the hardware independently of the host.
 
 ## Next steps
 
+- [Physical actuators (USB & CAN)](physical/index.md)
+- [Virtual actuators](virtual_actuators.md)
 - [Groups and platforms](groups_platforms.md)
-- [Telemetry and callbacks](telemetry_callbacks.md)
-- [Lifecycle and recovery](lifecycle_recovery.md)
-- [Examples](examples.md)
-- [API reference](api_reference.md)
+- [Lifecycle, safety, and recovery](lifecycle_recovery.md)

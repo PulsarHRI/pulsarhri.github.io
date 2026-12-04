@@ -32,6 +32,7 @@ theme:
     - navigation.top
     - search.highlight
     - content.code.copy
+    - content.tabs.link
 
 plugins:
   - search
@@ -67,6 +68,11 @@ plugins:
         download/download_robot_assets.md: resources/robot_assets.md
         download/download_technical_reports.md: resources/datasheets.md
         download/download_dtwin.md: sdk/install.md
+        pulsar_app/browser.md: pulsar_app/index.md
+        pulsar_app/quickstart.md: pulsar_app/index.md
+        pulsar_rust_sdk/index.md: sdk/index.md
+        sdk/physical/usb.md: sdk/physical/index.md
+        sdk/physical/can.md: sdk/physical/index.md
         faq.md: faq_issues.md
         support.md: faq_issues.md
 
@@ -86,6 +92,11 @@ exclude_docs: |
   download/dtwin_assets/
   download/robot_assets/
   download/pcp-api-cpp-*
+  pulsar_app/browser.md
+  pulsar_app/quickstart.md
+  pulsar_rust_sdk/
+  sdk/physical/usb.md
+  sdk/physical/can.md
   faq.md
 
 markdown_extensions:
@@ -125,10 +136,10 @@ nav:
   - Home: index.md
   - Quickstart:
       - quickstart/index.md
-      - One physical actuator · direct USB · Pulsar App (browser): quickstart/pulsar_app.md
-      - One physical actuator · direct USB · Python SDK: quickstart/sdk_usb.md
-      - Multiple physical actuators · CAN FD · Python SDK: quickstart/sdk_can.md
-      - Virtual actuators · Python SDK: quickstart/sdk_virtual.md
+      - Direct USB · Pulsar App (browser): quickstart/pulsar_app.md
+      - Direct USB · Pulsar SDK: quickstart/sdk_usb.md
+      - CAN FD · Pulsar SDK: quickstart/sdk_can.md
+      - Virtual actuators · Pulsar SDK: quickstart/sdk_virtual.md
   - Hardware:
       - hardware/index.md
       - Safety and prerequisites: hardware/safety.md
@@ -154,29 +165,21 @@ nav:
       - Robot modelling: augur/robot_modelling.md
       - License: augur/license.md
   - Software Interfaces:
-      - Pulsar App:
-          - pulsar_app/index.md
-          - Browser app: pulsar_app/browser.md
-          # - PULSAR Desktop App: pulsar_app/desktop.md
-          - Pulsar App quickstart: pulsar_app/quickstart.md
-      - Pulsar Python SDK:
+      - Pulsar App: pulsar_app/index.md
+      - Pulsar SDK (Python & Rust):
           - sdk/index.md
           - Install: sdk/install.md
           - CLI: sdk/cli.md
           - Core concepts and workflow: sdk/core_workflow.md
-          - Physical actuators:
-              - sdk/physical/index.md
-              - Direct USB: sdk/physical/usb.md
-              - CAN: sdk/physical/can.md
+          - Physical actuators (USB & CAN): sdk/physical/index.md
           - Virtual actuators: sdk/virtual_actuators.md
           - Groups and platforms: sdk/groups_platforms.md
           - Commands and parameters: sdk/commands_parameters.md
           - Telemetry and callbacks: sdk/telemetry_callbacks.md
-          - Lifecycle and recovery: sdk/lifecycle_recovery.md
+          - Lifecycle, safety, and recovery: sdk/lifecycle_recovery.md
           - Examples: sdk/examples.md
-          - API reference: sdk/api_reference.md
-      - Pulsar Rust SDK:
-          - pulsar_rust_sdk/index.md
+          - Python API reference: sdk/api_reference.md
+          - Rust API reference: sdk/rust_api_reference.md
   - Downloads and Resources:
       - resources/index.md
       - PULSAR Desktop App package: resources/pulsar_app.md

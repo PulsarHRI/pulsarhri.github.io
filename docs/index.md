@@ -13,9 +13,9 @@ See full catalogue of products and more at [pulsarhri.com](https://pulsarhri.com
 | I want to… | Start here |
 | --- | --- |
 | Move one physical actuator without code | [Pulsar App · direct USB](quickstart/pulsar_app.md) |
-| Control one physical actuator with Python | [Pulsar Python SDK · direct USB](quickstart/sdk_usb.md) |
-| Control several physical actuators with Python | [Pulsar Python SDK · CAN FD](quickstart/sdk_can.md) |
-| Develop with a virtual actuator | [Pulsar Python SDK · virtual actuators](quickstart/sdk_virtual.md) |
+| Control one physical actuator with Python or Rust | [Pulsar SDK · direct USB](quickstart/sdk_usb.md) |
+| Control several physical actuators on CAN FD | [Pulsar SDK · CAN FD](quickstart/sdk_can.md) |
+| Develop with virtual actuators (no hardware required) | [Pulsar SDK · virtual actuators](quickstart/sdk_virtual.md) |
 | Design a robotic platform | [Hardware](hardware/index.md) and [AUGUR Digital Twin](augur/index.md) |
 
 ### Ecosystem Map { .pulsar-home-areas }
@@ -38,7 +38,7 @@ See full catalogue of products and more at [pulsarhri.com](https://pulsarhri.com
 
 -   ### Firmware
 
-    Learn how the Pulsar App checks for firmware releases and access the current update portal.
+    Check SDK-to-firmware compatibility, update actuators, and access the firmware update portal.
 
     [Explore firmware](firmware/index.md)
 
@@ -52,27 +52,28 @@ See full catalogue of products and more at [pulsarhri.com](https://pulsarhri.com
 
 -   ### Pulsar App
 
-    Use the browser or desktop GUI to configure, command, and inspect one physical actuator.
+    Use the no-code browser GUI to connect, configure, command, and inspect one physical actuator over USB.
 
-    [Open the Pulsar App documentation](pulsar_app/index.md)
+    [Open Pulsar App documentation](pulsar_app/index.md)
 
--   ### Pulsar Python SDK
+-   ### Pulsar Python SDK (`3.1.0`)
 
     Build Python applications for physical and virtual actuators, from one device to multi-domain robot platforms.
 
     [Explore Pulsar Python SDK](sdk/index.md)
 
--   ### Pulsar Rust SDK
+-   ### Pulsar Rust SDK (`1.1.0`)
 
-    Build actuator applications with the Pulsar Rust SDK.
+    Build safe, native Rust applications sharing the same execution domains, lifecycle, safety, and digital-twin model as Python.
 
-    [Explore Pulsar Rust SDK](pulsar_rust_sdk/index.md)
+    [Explore Pulsar Rust SDK](sdk/index.md)
 
 ## Compatibility at a glance
 
-- Physical SDK firmware requirement: **2.0.4 or newer**.
-- Supported hosts: **Linux x86_64**, **Linux ARM64**, and **Windows x86_64**.
-- Supported Python versions: **3.10–3.13**.
+- **Two official SDKs**: **Pulsar Python SDK `3.1.0`** (`pulsar-sdk`) and **Pulsar Rust SDK `1.1.0`** (`pulsar-rs-sdk`). Both share the same conceptual model, lifecycle, safety guarantees, and digital twins.
+- **Physical actuator firmware requirement**: **`2.2.5` or newer** for SDK `3.1.0` / Rust `1.1.0` (firmware below `2.2.5` should use SDK `3.0.0` from the version selector or [update firmware](firmware/index.md)).
+- **Supported hosts**: **Linux x86_64**, **Linux ARM64**, and **Windows x86_64**.
+- **Language runtimes**: **Python 3.10–3.13** and **Rust 1.85+**.
 - macOS is not currently supported.
 - The Pulsar App controls one physical actuator at a time.
 

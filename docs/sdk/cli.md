@@ -1,128 +1,129 @@
-Pulsar Python SDK
+Pulsar SDK
 { .pulsar-home-eyebrow }
 
 # Command-line interface
 
-Installing Pulsar Python SDK provides `pulsar-cli` in the active environment.
+Each SDK installs a maintenance CLI with identical subcommands:
 
-With [Pixi](https://pixi.prefix.dev/latest/installation/), prefix commands with `pixi run`:
+- **Python SDK (`3.1.0`)**: `pulsar-cli`
+- **Rust SDK (`1.1.0`)**: `pulsar-rs-cli`
 
-```bash
-pixi run pulsar-cli --help
-```
+Both binaries can coexist in the same Pixi environment without name collisions. Prefix commands with `pixi run` when using a Pixi workspace.
 
-Commands without a serial port are identical on Linux and Windows. Where a port is required, use the platform-specific form shown below.
+=== "Python"
+
+    ```bash
+    pixi run pulsar-cli --help
+    ```
+
+=== "Rust"
+
+    ```bash
+    pixi run pulsar-rs-cli --help
+    ```
 
 ## Scan a CAN bus
 
-The CLI automatically uses the adapter when exactly one Pulsar serial device is connected:
+Auto-detects the adapter when one Pulsar serial device is connected (and omits redundant adapter headers when a single adapter is present):
 
-```bash
-pulsar-cli scan
-```
-
-Select a port when several devices are connected:
-
-=== "Linux"
+=== "Python"
 
     ```bash
-    pulsar-cli scan --port /dev/ttyACM0
+    pulsar-cli scan
+    pulsar-cli scan --port /dev/ttyACM0 --begin 0x10 --end 0x40 --timeout 0.12
     ```
 
-=== "Windows PowerShell"
+=== "Rust"
 
-    ```powershell
-    pulsar-cli scan --port COM3
+    ```bash
+    pulsar-rs-cli scan
+    pulsar-rs-cli scan --port /dev/ttyACM0 --begin 0x10 --end 0x40 --timeout 0.12
     ```
 
-Optional bounds accept decimal or hexadecimal integers:
-
-```bash
-pulsar-cli scan --begin 0x10 --end 0x40 --timeout 0.12
-```
+On Windows, pass `--port COM3` (or the assigned COM port).
 
 ## Scan virtual assets
 
-```bash
-pulsar-cli virtual-scan
-```
+List packaged AUGUR Digital Twin models available on the current host (short alias `vscan` works in both CLIs):
 
-Aliases: `vscan`, `vs`.
+=== "Python"
+
+    ```bash
+    pulsar-cli virtual-scan
+    pulsar-cli vscan
+    ```
+
+=== "Rust"
+
+    ```bash
+    pulsar-rs-cli virtual-scan
+    pulsar-rs-cli vscan
+    ```
 
 ## Read parameters
 
-Direct USB:
+Inspect aligned actuator parameters, including `CommandTimeoutS` and `CriticalErrorFallback` (firmware `>= 2.2.5`). Omit `--address` for direct USB (address `0`):
 
-```bash
-pulsar-cli params
-```
-
-CAN:
-
-=== "Linux"
+=== "Python"
 
     ```bash
-    pulsar-cli params --port /dev/ttyACM0 --address 16
+    pulsar-cli params                                # Direct USB
+    pulsar-cli params --port /dev/ttyACM0 --address 16  # CAN
     ```
 
-=== "Windows PowerShell"
+=== "Rust"
 
-    ```powershell
-    pulsar-cli params --port COM3 --address 16
+    ```bash
+    pulsar-rs-cli params                                   # Direct USB
+    pulsar-rs-cli params --port /dev/ttyACM0 --address 16  # CAN
     ```
 
-## Identify an actuator
+## Identify an actuator (blink LED)
 
-=== "Linux"
+=== "Python"
 
     ```bash
     pulsar-cli blink --port /dev/ttyACM0 --address 16
     ```
 
-=== "Windows PowerShell"
+=== "Rust"
 
-    ```powershell
-    pulsar-cli blink --port COM3 --address 16
+    ```bash
+    pulsar-rs-cli blink --port /dev/ttyACM0 --address 16
     ```
 
 ## Zero the current position
 
-Direct USB:
+Enters `CONFIG_AND_TELEM` and sets the current output position as zero:
 
-```bash
-pulsar-cli home
-```
-
-CAN:
-
-=== "Linux"
+=== "Python"
 
     ```bash
-    pulsar-cli home --port /dev/ttyACM0 --address 0x10
+    pulsar-cli home                                      # Direct USB
+    pulsar-cli home --port /dev/ttyACM0 --address 0x10   # CAN
     ```
 
-=== "Windows PowerShell"
+=== "Rust"
 
-    ```powershell
-    pulsar-cli home --port COM3 --address 0x10
+    ```bash
+    pulsar-rs-cli home                                      # Direct USB
+    pulsar-rs-cli home --port /dev/ttyACM0 --address 0x10   # CAN
     ```
-
-The CLI enters `CONFIG_AND_TELEM` before requesting the zero operation.
 
 ## Change a CAN address
 
-=== "Linux"
+Direct-USB address changes are unsupported. On CAN:
+
+=== "Python"
 
     ```bash
     pulsar-cli change-address --port /dev/ttyACM0 NEW_ADDRESS CURRENT_ADDRESS
     ```
 
-=== "Windows PowerShell"
+=== "Rust"
 
-    ```powershell
-    pulsar-cli change-address --port COM3 NEW_ADDRESS CURRENT_ADDRESS
+    ```bash
+    pulsar-rs-cli change-address --port /dev/ttyACM0 NEW_ADDRESS CURRENT_ADDRESS
     ```
 
-Direct-USB address changes are unsupported.
-
-Run `pulsar-cli <command> --help` for exact options.
+Run `<cli> <command> --help` for exact flags and defaults.

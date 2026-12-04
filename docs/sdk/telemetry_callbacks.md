@@ -1,88 +1,162 @@
-Pulsar Python SDK
+Pulsar SDK
 { .pulsar-home-eyebrow }
 
 # Telemetry and callbacks
 
-Pulsar Python SDK supports direct telemetry reads, actuator callbacks, complete group controller batches, and platform-wide callback registration.
+Pulsar SDK supports on-demand snapshot reads, per-actuator telemetry callbacks, synchronized group control callbacks, and platform-wide callback registration.
 
 ## Configure periodic telemetry
 
-```python
-from pulsar_sdk import ControlConfiguration, Mode, TelemetryItems
+=== "Python"
 
-configuration = ControlConfiguration(
-    mode=Mode.POSITION,
-    telemetry_items=(
-        TelemetryItems.POSITION,
-        TelemetryItems.VELOCITY,
-        TelemetryItems.TIMESTAMP_MS,
-    ),
-    telemetry_rate_hz=500,
-)
-```
+    ```python
+    from pulsar_sdk import ControlConfiguration, Mode, TelemetryItems
 
-At most 12 unique telemetry items may be configured. The effective rate is available as `actual_telemetry_rate_hz`.
+    configuration = ControlConfiguration(
+        mode=Mode.POSITION,
+        telemetry_items=(
+            TelemetryItems.POSITION,
+            TelemetryItems.VELOCITY,
+            TelemetryItems.TORQUE_ESTIMATE,
+            TelemetryItems.TIMESTAMP_MS,
+        ),
+        telemetry_rate_hz=500,
+        control_rate_hz=500,
+    )
+    ```
+
+=== "Rust"
+
+    ```rust
+    use pulsar_rs_sdk::{ControlConfiguration, Mode, TelemetryItem};
+
+    let configuration = ControlConfiguration::new(
+        Mode::Position,
+        [
+            TelemetryItem::Position,
+            TelemetryItem::Velocity,
+            TelemetryItem::TorqueEstimate,
+            TelemetryItem::TimestampMs,
+        ],
+        500.0,
+    )?
+    .with_control_rate_hz(500.0)?;
+    ```
+
+- Configure at most **12 unique telemetry items**.
+- Check `actual_telemetry_rate_hz` for the exact firmware 20 kHz divider rate.
+- Use canonical telemetry names (`POSITION` / `TelemetryItem::Position`, `VELOCITY` / `TelemetryItem::Velocity`); duplicate `*_ACTUAL` aliases were removed in `3.1.0` / `1.1.0`.
 
 ## Read a snapshot
 
-```python
-telemetry = actuator.read_telemetry((
-    TelemetryItems.POSITION,
-    TelemetryItems.VELOCITY,
-))
-```
+Snapshot reads work in `CONFIG_AND_TELEM` or `DRIVE_ACTIVE`:
 
-Snapshot reads are available in `CONFIG_AND_TELEM` or `DRIVE_ACTIVE`.
+=== "Python"
 
-## Actuator callback
+    ```python
+    telemetry = actuator.read_telemetry((
+        TelemetryItems.POSITION,
+        TelemetryItems.VELOCITY,
+    ))
+    ```
 
-```python
-def on_telemetry(address, telemetry):
-    print(address, telemetry[TelemetryItems.POSITION])
+=== "Rust"
 
-actuator.set_telemetry_callback(on_telemetry)
-```
+    ```rust
+    let telemetry = actuator.read_telemetry(&[
+        TelemetryItem::Position,
+        TelemetryItem::Velocity,
+    ])?;
+    let pos = telemetry[&TelemetryItem::Position].as_f64();
+    ```
 
-One worker per execution domain runs user callbacks away from the transport reader thread. For each callback source, at most one callback runs and one newest pending packet waits. Older pending work may be replaced; inspect `dropped_telemetry_packets`.
+## Standalone actuator telemetry callback
 
-## Group controller
+=== "Python"
 
-A group controller runs after one new sample has arrived from every member:
+    ```python
+    def on_telemetry(address, telemetry):
+        print(address, telemetry[TelemetryItems.POSITION])
 
-```python
-from pulsar_sdk import ControlParams
+    actuator.set_telemetry_callback(on_telemetry)
+    # Later, to remove:
+    actuator.set_telemetry_callback(None)
+    ```
 
+=== "Rust"
 
-def controller(metadata, telemetry):
-    return {
-        name: {ControlParams.COMMAND: values[TelemetryItems.POSITION]}
-        for name, values in telemetry.items()
-    }
+    ```rust
+    use std::sync::Arc;
 
-arm.set_control_callback(controller)
-```
+    actuator.set_telemetry_callback(Some(Arc::new(|address, telemetry| {
+        if let Some(pos) = telemetry.get(&TelemetryItem::Position) {
+            println!("{address:?}: {:.3} rad", pos.as_f64());
+        }
+    })))?;
+    // Later, to remove:
+    actuator.set_telemetry_callback(None)?;
+    ```
+
+One worker per execution domain invokes user callbacks off the transport reader thread. At most one callback runs while one newest pending packet waits; inspect `dropped_telemetry_packets` if your callback runs slower than the telemetry rate.
+
+## Group control callback
+
+A group control callback executes once one fresh sample has arrived from **every** actuator in the group, and its returned command batch is validated and transmitted immediately:
+
+=== "Python"
+
+    ```python
+    from pulsar_sdk import ControlParams, TelemetryItems
+
+    def controller(metadata, telemetry):
+        return {
+            name: {ControlParams.COMMAND: values[TelemetryItems.POSITION]}
+            for name, values in telemetry.items()
+        }
+
+    arm.set_control_callback(controller)
+    ```
+
+=== "Rust"
+
+    ```rust
+    use std::collections::BTreeMap;
+    use std::sync::Arc;
+
+    use pulsar_rs_sdk::{ControlParam, TelemetryItem};
+
+    arm.set_control_callback(Some(Arc::new(|_metadata, telemetry| {
+        let mut batch = BTreeMap::new();
+        for (name, values) in telemetry {
+            if let Some(pos) = values.get(&TelemetryItem::Position) {
+                batch.insert(name, BTreeMap::from([(ControlParam::Command, pos.as_f64())]));
+            }
+        }
+        Some(batch)
+    })))?;
+    ```
 
 ![Telemetry and control callback sequence](assets/diagrams/telemetry-sequence.png)
 
-Callback output is fully validated before the first member write. Member writes are sequential, so a later transport failure can occur after an earlier command was sent. Callback-path transmission failures latch a `HostError` and apply the configured safety policy.
+In Rust, cross-thread callbacks require `Send + Sync + 'static`, so share mutable state across the main thread and callback via `Arc<Mutex<_>>` or atomics.
 
-If the source is stopped, reconfigured, or faulted while the callback runs, its result is discarded. Inspect `dropped_batches` when newer complete group batches replace pending work.
+## Platform control callback
 
-## Platform callback
+`Platform.set_control_callback` registers the same callback on every group. Each group still invokes the callback independently on its own domain worker — inspect `metadata.group_name` to distinguish groups (for example `"left_arm"` vs `"right_arm"`).
 
-`Platform.set_control_callback()` registers the same callback on every group. Calls remain independent, may run on different domain workers, and use `metadata.group_name` to identify the source. A platform does not create one cross-domain telemetry batch or synchronize domain clocks.
+## Performance & control-loop best practices
 
-## Timeouts
+- **Keep callbacks short and non-blocking**: avoid file I/O, plotting, or sleeping inside control callbacks. Push samples into a bounded queue / ring buffer and log or render on another thread.
+- **Request only the telemetry items you use**: smaller telemetry packets reduce CAN FD bus utilization and allow higher control rates.
+- **Callback-driven vs. external loop**:
+  - Use **`set_control_callback`** for low-jitter closed-loop control synchronized to incoming telemetry (the SDK automatically collects complete group batches and enforces stale-telemetry and deadline watchdogs).
+  - Use **separate telemetry callback + timed host loop** (calling `set_commands`) when your control cadence is driven by an external clock (e.g. a planner, GUI, or simulator loop). Always set `control_rate_hz` in `ControlConfiguration` to match your actual command rate.
 
-An `ActuatorGroup` has two independent timeouts:
+## Timeouts and removal
 
-- `telemetry_timeout_s`, default `0.1` seconds;
-- `controller_timeout_s`, default `1.0` second, or `None` to disable the callback deadline.
+`ActuatorGroup` enforces two independent host-side watchdogs during active callback control:
 
-The telemetry timeout applies only while callback control is active and periodic telemetry is configured. Stale telemetry or a callback deadline pauses callback control and applies the configured safety policy. Fresh telemetry alone does not clear the retained fault or resume control; fix the cause, call `clear_faults()`, then call `resume()`.
+- `telemetry_timeout_s` (default `0.1 s`): triggers `STALE_TELEMETRY` if a member stops reporting.
+- `controller_timeout_s` (default `1.0 s`, or `None` to disable): triggers `CONTROLLER_TIMEOUT` if the callback exceeds its deadline.
 
-Python cannot cancel a callback thread that exceeds its deadline. Its eventual result is discarded.
-
-## Removing callbacks
-
-Removing a callback from another thread waits for its current invocation to finish. A diagnostic callback cannot replace itself while running; doing so raises `ResourceBusyError`.
+Removing a callback from another thread waits cleanly for the currently executing invocation to finish. A diagnostic callback cannot replace itself while running (`ResourceBusyError`).

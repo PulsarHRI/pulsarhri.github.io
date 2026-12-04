@@ -15,7 +15,7 @@ PULSE actuators can move quickly and produce substantial torque. Treat every con
 
 ## Before running software
 
-- Use firmware **2.0.4 or newer** with Pulsar SDK.
+- Use actuator firmware **`2.2.5` or newer** with Pulsar Python SDK `3.1.0` / Rust SDK `1.1.0` (see [Firmware compatibility](../firmware/index.md)).
 - Start with conservative commands, gains, limits, and telemetry rates.
 - Set the current position as zero only when the resulting reference is understood.
 - Do not change control parameters in large jumps while the actuator is active.
@@ -23,16 +23,16 @@ PULSE actuators can move quickly and produce substantial torque. Treat every con
 
 ## Safe software lifecycle
 
-With Pulsar Python SDK:
+With Pulsar SDK (Python or Rust):
 
 1. connect;
-2. configure while output is inactive;
+2. configure while output is inactive (including `control_rate_hz` for the command freshness watchdog);
 3. enable only when the mechanism is clear;
 4. send bounded commands;
 5. disable before reconfiguration or shutdown;
-6. disconnect or exit the context manager.
+6. disconnect or exit the context manager cleanly.
 
-Do not rely on garbage collection or process exit as a hardware stop mechanism.
+On firmware `>= 2.2.5`, active error safety (`DampedRelease` by default) and the command freshness watchdog run directly on actuator firmware so safety persists even across host faults or unexpected disconnects. Always prefer explicit `disable()` and `disconnect()` for normal shutdown.
 
 !!! warning
-    Software safety actions are best effort when communication is lost. If an actuator is unreachable, the SDK reports its state as unknown rather than claiming that it is safe.
+    If communication is lost, the SDK reports the actuator's operating state as `UNKNOWN` rather than claiming that unreachable hardware is safe.

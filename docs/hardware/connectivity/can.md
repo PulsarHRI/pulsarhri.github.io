@@ -58,7 +58,7 @@ CAN FD can use a 5 Mbit/s data phase. Treat bit-rate switching as a bus-wide con
 
 ## Troubleshooting
 
-Continue with the [CAN FD quickstart](../../quickstart/sdk_can.md) or the [Pulsar Python SDK physical-CAN guide](../../sdk/physical/can.md) for software setup.
+Continue with the [CAN FD quickstart](../../quickstart/sdk_can.md) or the [Physical actuators (USB & CAN) guide](../../sdk/physical/index.md#can-fd) for software setup.
 
 ### Adapter not detected
 

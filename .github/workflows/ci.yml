@@ -59,35 +59,6 @@ jobs:
 
       - name: Deploy versioned documentation
         if: github.event_name == 'push'
-        env:
-          LEGACY_COMMIT: 6e279824fc747ef88628bdf4ee74a322b0db61ed
         run: |
           git fetch origin gh-pages
-
-          if ! git show origin/gh-pages:versions.json 2>/dev/null | grep -q '"version": "2.0.4"'; then
-            legacy_dir="$RUNNER_TEMP/pulsar-docs-2.0.4"
-            git worktree add --detach "$legacy_dir" "$LEGACY_COMMIT"
-
-            LEGACY_DIR="$legacy_dir" python - <<'PY'
-          import os
-          from pathlib import Path
-
-          config = Path(os.environ["LEGACY_DIR"]) / "mkdocs.yml"
-          text = config.read_text()
-          marker = "\nnav:\n"
-          if marker not in text:
-              raise SystemExit("Could not add the legacy version selector")
-          text = text.replace(
-              marker,
-              "\n  version:\n    provider: mike\n\nnav:\n",
-              1,
-          )
-          config.write_text(text)
-          PY
-
-            (cd "$legacy_dir" && mike deploy --push 2.0.4)
-            git worktree remove --force "$legacy_dir"
-          fi
-
-          mike deploy --push 3.0.0
-          mike set-default --push 3.0.0
+          python tools/prepare_versioned_docs.py --push

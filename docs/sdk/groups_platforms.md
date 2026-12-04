@@ -1,86 +1,170 @@
-Pulsar Python SDK
+Pulsar SDK
 { .pulsar-home-eyebrow }
 
 # Groups and platforms
 
-Use an `ActuatorGroup` for named actuators that share one execution domain and one control mode. Use a `Platform` to coordinate one or more groups, including groups on different domains.
+Use an `ActuatorGroup` for named actuators that share one execution domain and one control mode. Use a `Platform` to coordinate one or more groups across multiple CAN buses or across mixed physical and virtual domains.
 
 ## Actuator group
 
-```python
-from pulsar_sdk import ActuatorGroup, PcpOverCan, PulsarActuatorReal
+=== "Python"
 
-can = PcpOverCan()
-arm = ActuatorGroup(
-    "arm",
-    {
-        "shoulder": PulsarActuatorReal(can, 0x10),
-        "elbow": PulsarActuatorReal(can, 0x11),
-    },
-)
-```
+    ```python
+    from pulsar_sdk import (
+        ActuatorGroup,
+        ControlConfiguration,
+        ControlParams,
+        Mode,
+        PcpOverCan,
+        PulsarActuatorReal,
+    )
+
+    can = PcpOverCan()
+    arm = ActuatorGroup(
+        "arm",
+        {
+            "shoulder": PulsarActuatorReal(can, 0x10),
+            "elbow": PulsarActuatorReal(can, 0x11),
+        },
+    )
+
+    with arm:
+        arm.configure(ControlConfiguration(Mode.VELOCITY, control_rate_hz=50.0))
+        arm.enable()
+        arm.set_commands({
+            "shoulder": {ControlParams.COMMAND: 0.2},
+            "elbow": {ControlParams.COMMAND: -0.2},
+        })
+        arm.disable()
+    ```
+
+=== "Rust"
+
+    ```rust
+    use std::collections::BTreeMap;
+
+    use pulsar_rs_sdk::{
+        ActuatorGroup, ControlConfiguration, ControlParam, Mode, PcpOverCan,
+        PulsarActuatorReal,
+    };
+
+    let can = PcpOverCan::new()?;
+    let arm = ActuatorGroup::new(
+        "arm",
+        [
+            ("shoulder".into(), PulsarActuatorReal::on_can(&can, 0x10)?.actuator().clone()),
+            ("elbow".into(), PulsarActuatorReal::on_can(&can, 0x11)?.actuator().clone()),
+        ],
+    )?;
+
+    arm.connect()?;
+    let cfg = ControlConfiguration::new(Mode::Velocity, [], 0.0)?
+        .with_control_rate_hz(50.0)?;
+    arm.configure(&cfg)?;
+    arm.enable()?;
+    arm.set_commands(&BTreeMap::from([
+        ("shoulder".into(), BTreeMap::from([(ControlParam::Command, 0.2)])),
+        ("elbow".into(), BTreeMap::from([(ControlParam::Command, -0.2)])),
+    ]))?;
+    arm.disable()?;
+    arm.disconnect()?;
+    ```
 
 Group rules:
 
-- every member belongs to the same domain;
-- every member uses the same control mode;
+- every member belongs to the same execution domain and uses the same control mode;
 - an actuator belongs to at most one active group;
-- names and mappings remain stable and read-only;
-- closing a group detaches its members for reuse.
-
-## Configure and command a group
-
-```python
-from pulsar_sdk import ControlConfiguration, ControlParams, Mode
-
-with arm:
-    arm.configure(ControlConfiguration(Mode.VELOCITY))
-    arm.enable()
-    arm.set_commands({
-        "shoulder": {ControlParams.COMMAND: 0.2},
-        "elbow": {ControlParams.COMMAND: -0.2},
-    })
-    arm.disable()
-```
-
-A selected command batch may contain only some members; omitted members retain their previous device command. The whole selected batch is validated before writes begin, but member transmission is sequential rather than transactional.
+- member names and mappings are immutable for the lifetime of the group;
+- `close()` detaches members so they can be placed in a new group;
+- selected command batches may omit members (omitted members retain their previous command).
 
 ## Platform
 
-```python
-from pulsar_sdk import Platform
+A `Platform` coordinates multiple groups as one robot:
 
-robot = Platform({
-    "right_arm": right_arm,
-    "left_arm": left_arm,
-})
-```
+=== "Python"
+
+    ```python
+    from pulsar_sdk import ControlConfiguration, Mode, Platform
+
+    robot = Platform({
+        "right_arm": right_arm,
+        "left_arm": left_arm,
+    })
+
+    config = ControlConfiguration(Mode.IMPEDANCE, control_rate_hz=100.0)
+
+    with robot:
+        robot.configure({
+            "right_arm": config,
+            "left_arm": config,
+        })
+        robot.enable()
+        robot.disable()
+    ```
+
+=== "Rust"
+
+    ```rust
+    use std::collections::BTreeMap;
+
+    use pulsar_rs_sdk::{ControlConfiguration, Mode, Platform};
+
+    let robot = Platform::new([
+        ("right_arm".into(), right_arm),
+        ("left_arm".into(), left_arm),
+    ])?;
+
+    let config = ControlConfiguration::new(Mode::Impedance, [], 0.0)?
+        .with_control_rate_hz(100.0)?;
+
+    robot.connect()?;
+    robot.configure(&BTreeMap::from([
+        ("right_arm".into(), config.clone()),
+        ("left_arm".into(), config),
+    ]))?;
+    robot.enable()?;
+    robot.disable()?;
+    robot.disconnect()?;
+    ```
 
 A platform:
 
-- keeps a stable, read-only mapping of group names;
-- coordinates connect, configure, enable, disable, and recovery;
-- can span several execution domains;
-- propagates active safety across its groups;
-- does not merge telemetry batches across domains;
-- does not claim cross-domain clock synchronization.
+- coordinates `connect`, `configure`, `sync`, `enable`, `disable`, `zero_position`, `clear_faults`, `resume`, and `disconnect` across all groups;
+- spans multiple CAN buses or mixed physical + virtual domains;
+- propagates active safety across all groups and records per-member results in `SafetyAttempt.member_attempts` (using `group.member` names);
+- does **not** merge telemetry batches across domains or synchronize independent domain clocks.
 
-## Configure a platform
+## Group and platform safety configuration (`3.1.0` / `1.1.0`)
 
-```python
-configuration = ControlConfiguration(Mode.IMPEDANCE)
+Configure error-level safety actions or per-diagnostic overrides across an entire group or platform before connecting or while drive output is inactive:
 
-with robot:
-    robot.configure({
-        "right_arm": configuration,
-        "left_arm": configuration,
-    })
-    robot.enable()
-    robot.disable()
-```
+=== "Python"
 
-Platform operations validate selected groups before writing and attempt safety-critical cleanup across all groups before reporting aggregate failures. They are not transactional across actuators or domains.
+    ```python
+    from pulsar_sdk import ControllerErrorAction, DiagnosticFlag
+
+    robot.set_error_action(ControllerErrorAction.HOLD_POSITION)
+    robot.set_diagnostic_action(
+        DiagnosticFlag.OVERTEMPERATURE,
+        ControllerErrorAction.LIMIT_TORQUE,
+    )
+    ```
+
+=== "Rust"
+
+    ```rust
+    use pulsar_rs_sdk::{ControllerErrorAction, DiagnosticFlag};
+
+    robot.set_error_action(ControllerErrorAction::HoldPosition)?;
+    robot.set_diagnostic_action(
+        DiagnosticFlag::Overtemperature,
+        ControllerErrorAction::LimitTorque,
+    )?;
+    ```
+
+`disable()` and `switch_to()` quiesce active control callbacks cleanly before changing actuator states, preventing late callback writes from racing with state transitions.
 
 ## Lifecycle routing
 
-If an actuator belongs to a group, lifecycle operations invoked through that actuator route through the group. This prevents one member from silently changing the shared group lifecycle.
+When an actuator belongs to a group, lifecycle calls invoked on that actuator route through the group so one member cannot silently diverge from its cohort.

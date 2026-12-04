@@ -53,6 +53,6 @@ Change gains and limits only in small increments. A gain that is too high can pr
 ## Next steps
 
 - [Pulsar App overview](../pulsar_app/index.md)
-- [Physical actuator over direct USB with Pulsar Python SDK](sdk_usb.md)
+- [Direct USB · Pulsar SDK](sdk_usb.md)
 - [Control](../control_architectures/index.md)
 - [CAN FD connectivity](../hardware/connectivity/can.md)
